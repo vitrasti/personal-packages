@@ -7,7 +7,7 @@
 %global rustflags_debuginfo 0
 
 Name:           zed
-Version:        1.29.3
+Version:        1.30.2
 Release:        1%{?dist}
 Summary:        High-performance, multiplayer code editor
 
@@ -105,6 +105,12 @@ install -Dm644 %{appid}.metainfo.xml %{buildroot}%{_metainfodir}/%{appid}.metain
 %{_metainfodir}/%{appid}.metainfo.xml
 
 %changelog
+* Sun Nov 29 2026 vitrasti <vitrasti@protonmail.com> - 1.30.2-1
+- Update to 1.30.2
+- Reduced GPU usage, faster scanning of large projects
+- GPT-6.1 Terra support, model picker for AI commit messages
+- Setting to hide the title bar; keyboard nav for agent thread switcher
+
 * Mon Nov 23 2026 vitrasti <vitrasti@protonmail.com> - 1.29.3-1
 - Update to 1.29.3
 - Fix prompt caching for reusable OpenAI system instructions on GPT-6.2+

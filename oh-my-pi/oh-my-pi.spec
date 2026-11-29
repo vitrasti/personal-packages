@@ -3,7 +3,7 @@
 %global __strip /bin/true
 
 Name:           oh-my-pi
-Version:        19.1.1
+Version:        19.3.0
 Release:        1%{?dist}
 Summary:        Terminal coding agent with code intelligence and native tools
 
@@ -81,6 +81,13 @@ test -s %{buildroot}%{_datadir}/fish/vendor_completions.d/omp.fish
 %{_datadir}/fish/vendor_completions.d/omp.fish
 
 %changelog
+* Sun Nov 29 2026 vitrasti <vitrasti@protonmail.com> - 19.3.0-1
+- Update to 19.3.0
+- Compaction output token budget; default reserve compaction threshold capped at 690k tokens
+- Forked agents can reuse parent prompt cache when tool wording differs
+- Fixed DeepSeek DSML markup leaking into tool-call arguments and history
+- Fixed unmet soft tool requirements leaving tool calls unanswered on retry
+
 * Mon Nov 23 2026 vitrasti <vitrasti@protonmail.com> - 19.1.1-1
 - Update to 19.1.1
 - Guard oversized handoffs against the model context window

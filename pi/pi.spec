@@ -6,7 +6,7 @@
 %global __strip /bin/true
 
 Name:           pi
-Version:        1.6.0
+Version:        1.7.0
 Release:        1%{?dist}
 Summary:        AI coding agent CLI with read, bash, edit, write tools and session management
 
@@ -74,6 +74,13 @@ ln -s ../%{_lib}/pi/pi %{buildroot}%{_bindir}/pi
 %{_bindir}/pi
 
 %changelog
+* Sun Nov 29 2026 vitrasti <vitrasti@protonmail.com> - 1.7.0-1
+- Update to 1.7.0
+- Terminal session resume via OSC 7577 program resume protocol
+- Image generation in codemode (Radius, OpenRouter aspect ratio/size)
+- GitHub Copilot prompt caching improvements
+- Breaking: install telemetry reporting removed (PI_TELEMETRY, enableInstallTelemetry)
+
 * Mon Nov 23 2026 vitrasti <vitrasti@protonmail.com> - 1.6.0-1
 - Update to 1.6.0
 - GPT-6.2 Astra and GPT-6.2 Sol (Sol now default on openai/azure/openai-codex)

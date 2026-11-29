@@ -11,7 +11,7 @@
 %global instdir %{_prefix}/lib/%{name}
 
 Name:           opencode-desktop
-Version:        2.4.1
+Version:        2.4.2
 Release:        1%{?dist}
 Summary:        OpenCode desktop client for the terminal AI coding agent
 
@@ -107,6 +107,12 @@ test "$(sha256sum < payload/opt/OpenCode/resources/app.asar)" = \
 %{_metainfodir}/ai.opencode.desktop.metainfo.xml
 
 %changelog
+* Sun Nov 29 2026 vitrasti <vitrasti@protonmail.com> - 2.4.2-1
+- Update to 2.4.2
+- GPT-6.2 system prompt; Esc takes back your last message when composer is empty
+- "Always allow" web fetch approval now scoped to that site only (was: all URLs)
+- Automations keep running after a failed run
+
 * Tue Nov 24 2026 vitrasti <vitrasti@protonmail.com> - 2.4.1-1
 - Update to 2.4.1
 
