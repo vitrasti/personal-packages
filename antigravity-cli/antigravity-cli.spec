@@ -1,0 +1,83 @@
+# Based on amazingakai/copr's antigravity-cli package (Azhar Momin).
+# Official prebuilt executable: preserve the payload and omit debuginfo.
+%global debug_package %{nil}
+%global __strip /bin/true
+%global _build_id_links none
+
+Name:           antigravity-cli
+Version:        1.5.20
+Release:        1%{?dist}
+Summary:        Command-line interface for Google Antigravity
+
+License:        LicenseRef-Google-Antigravity
+URL:            https://antigravity.google
+
+# Include both architectures in the SRPM for multi-arch COPR builds.
+Source0:        https://github.com/google-antigravity/antigravity-cli/releases/download/%{version}/agy_cli_linux_x64.tar.gz#/%{name}-%{version}-linux-x64.tar.gz
+Source1:        https://github.com/google-antigravity/antigravity-cli/releases/download/%{version}/agy_cli_linux_arm64.tar.gz#/%{name}-%{version}-linux-arm64.tar.gz
+Source2:        agy.sh
+# Upstream publishes its proprietary terms on the website, not in the tarball.
+Source3:        https://antigravity.google/terms/#/%{name}-terms.html
+Source4:        README.md
+
+ExclusiveArch:  x86_64 aarch64
+
+Provides:       agy = %{version}-%{release}
+Requires:       bash
+Suggests:       git
+
+BuildRequires:  bash
+
+%description
+Antigravity CLI (agy) is Google's terminal coding agent, with interactive
+sessions, headless prompts, slash commands, and background tasks.
+
+This package installs the official standalone Linux executable under
+%{_libexecdir}/antigravity-cli, exposed through agy and antigravity-cli.
+No separate Node.js runtime is needed.
+
+All packaged files live under /usr, with no installation scriptlets or
+shell profile modifications, for Fedora CoreOS and rpm-ostree layering.
+The launcher disables automatic self-updates; update through the package
+manager instead. Google service terms and authentication requirements apply.
+
+%prep
+# Each archive contains one top-level executable named antigravity.
+%ifarch x86_64
+%setup -q -c -n %{name}-%{version} -T -a 0
+%endif
+%ifarch aarch64
+%setup -q -c -n %{name}-%{version} -T -a 1
+%endif
+cp -p %{SOURCE3} TERMS.html
+cp -p %{SOURCE4} README.md
+
+%build
+# Prebuilt standalone executable - nothing to compile.
+
+%install
+install -Dpm0755 antigravity %{buildroot}%{_libexecdir}/antigravity-cli/agy
+install -Dpm0755 %{SOURCE2} %{buildroot}%{_bindir}/agy
+ln -s agy %{buildroot}%{_bindir}/antigravity-cli
+
+%check
+# Static checks only: do not start an agent, access credentials, or use the
+# network while building. The wrapper's absolute path targets the live system.
+bash -n %{buildroot}%{_bindir}/agy
+test -x %{buildroot}%{_libexecdir}/antigravity-cli/agy
+test "$(readlink %{buildroot}%{_bindir}/antigravity-cli)" = agy
+
+%files
+%license TERMS.html
+%doc README.md
+%{_bindir}/agy
+%{_bindir}/antigravity-cli
+%dir %{_libexecdir}/antigravity-cli
+%{_libexecdir}/antigravity-cli/agy
+
+%changelog
+* Mon Nov 30 2026 vitrasti <vitrasti@protonmail.com> - 1.5.20-1
+- Initial package for personal COPR, based on amazingakai/copr
+- Install official x86_64 and aarch64 standalone releases under /usr
+- Disable automatic self-updates for Fedora CoreOS and rpm-ostree
+- Include upstream terms and use non-intrusive static packaging checks
