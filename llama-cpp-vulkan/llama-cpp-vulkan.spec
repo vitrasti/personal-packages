@@ -17,7 +17,7 @@
 
 Name:           llama-cpp-vulkan
 Version:        1.1.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Local LLM inference tools and HTTP server with Vulkan acceleration
 # Includes bundled C/C++ code and the compiled, locked upstream Web UI.
 License:        MIT AND Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND ISC AND 0BSD AND Zlib AND CC0-1.0 AND Unlicense AND OFL-1.1 AND BlueOak-1.0.0 AND MPL-2.0 AND LGPL-3.0-or-later AND Python-2.0 AND CC-BY-4.0
@@ -63,13 +63,14 @@ application container, pass /dev/dri through to the container as well.
 %prep
 %autosetup -n llama.cpp-%{version}
 # Official UI for this release. vite's production build exceeds COPR's 2048 MiB
-# limit (JavaScript heap out of memory). CMake embeds tools/ui/dist when
+# limit (JavaScript heap out of memory). CMake embeds ui/apps/chat/dist when
 # index.html is already present and does not download a newer UI.
+# (Since 1.1.0 the Web UI moved from tools/ui to ui/apps/chat.)
 echo "%{ui_sha256}  %{SOURCE1}" | sha256sum -c -
-mkdir -p tools/ui/dist
-tar -xzf %{SOURCE1} -C tools/ui/dist --strip-components=1
-test -s tools/ui/dist/index.html
-grep -q '"version":"b%{llama_build_number}"' tools/ui/dist/build.json
+mkdir -p ui/apps/chat/dist
+tar -xzf %{SOURCE1} -C ui/apps/chat/dist --strip-components=1
+test -s ui/apps/chat/dist/index.html
+grep -q '"version":"b%{llama_build_number}"' ui/apps/chat/dist/build.json
 
 %build
 # Do not let CMake fetch a newer UI from Hugging Face or silently produce a
@@ -77,7 +78,7 @@ grep -q '"version":"b%{llama_build_number}"' tools/ui/dist/build.json
 # in %%prep. npm ci only collects license notices from the locked tree.
 export npm_config_cache="$PWD/.npm-cache"
 export PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1
-pushd tools/ui
+pushd ui/apps/chat
 npm ci --no-audit --no-fund
 test -s dist/index.html
 popd
@@ -90,14 +91,14 @@ import shutil
 
 notices = Path('LICENSES.bundled')
 notices.mkdir(exist_ok=True)
-for root in (Path('vendor'), Path('ggml'), Path('tools/ui/node_modules')):
+for root in (Path('vendor'), Path('ggml'), Path('ui/apps/chat/node_modules')):
     for path in sorted(root.rglob('*')):
         if path.is_file() and path.name.lower().startswith(('license', 'copying', 'notice')):
             dest = notices / path
             dest.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(path, dest)
 inventory = []
-for path in sorted(Path('tools/ui/node_modules').rglob('package.json')):
+for path in sorted(Path('ui/apps/chat/node_modules').rglob('package.json')):
     package = json.loads(path.read_text())
     if package.get('name') and package.get('version'):
         inventory.append({key: package.get(key) for key in ('name', 'version', 'license')})
@@ -176,6 +177,10 @@ PY
 %{privlibdir}/lib*.so*
 
 %changelog
+* Mon Nov 30 2026 vitrasti <vitrasti@protonmail.com> - 1.1.0-2
+- The Web UI moved from tools/ui to ui/apps/chat in 1.1.0; embed the
+  official UI asset and collect license notices from the new location
+
 * Sun Nov 29 2026 vitrasti <vitrasti@protonmail.com> - 1.1.0-1
 - Update to 1.1.0
 - Update build number and commit to match upstream release tag b12774
