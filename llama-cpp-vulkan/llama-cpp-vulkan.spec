@@ -17,7 +17,7 @@
 
 Name:           llama-cpp-vulkan
 Version:        1.1.0
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        Local LLM inference tools and HTTP server with Vulkan acceleration
 # Includes bundled C/C++ code and the compiled, locked upstream Web UI.
 License:        MIT AND Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND ISC AND 0BSD AND Zlib AND CC0-1.0 AND Unlicense AND OFL-1.1 AND BlueOak-1.0.0 AND MPL-2.0 AND LGPL-3.0-or-later AND Python-2.0 AND CC-BY-4.0
@@ -79,7 +79,11 @@ grep -q '"version":"b%{llama_build_number}"' ui/apps/chat/dist/build.json
 export npm_config_cache="$PWD/.npm-cache"
 export PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1
 pushd ui/apps/chat
-npm ci --no-audit --no-fund
+# --legacy-peer-deps: the 1.1.0 lock file is only in sync for npm >= 11
+# (upstream CI uses Node 24); Fedora's npm 10 otherwise re-resolves the
+# optional @sveltejs/kit peer of runed and fails the npm ci sync check.
+# With it, both npm 10 and 11 install the locked tree exactly.
+npm ci --no-audit --no-fund --legacy-peer-deps
 test -s dist/index.html
 popd
 
@@ -177,6 +181,10 @@ PY
 %{privlibdir}/lib*.so*
 
 %changelog
+* Mon Nov 30 2026 vitrasti <vitrasti@protonmail.com> - 1.1.0-3
+- npm ci: use --legacy-peer-deps; the 1.1.0 lock file fails npm 10's
+  sync check (optional @sveltejs/kit peer of runed re-resolves to 2.70.4)
+
 * Mon Nov 30 2026 vitrasti <vitrasti@protonmail.com> - 1.1.0-2
 - The Web UI moved from tools/ui to ui/apps/chat in 1.1.0; embed the
   official UI asset and collect license notices from the new location
