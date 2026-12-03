@@ -3,7 +3,7 @@
 %global __strip /bin/true
 
 Name:           oh-my-pi
-Version:        19.3.0
+Version:        19.4.1
 Release:        1%{?dist}
 Summary:        Terminal coding agent with code intelligence and native tools
 
@@ -81,6 +81,13 @@ test -s %{buildroot}%{_datadir}/fish/vendor_completions.d/omp.fish
 %{_datadir}/fish/vendor_completions.d/omp.fish
 
 %changelog
+* Thu Dec 03 2026 vitrasti <vitrasti@protonmail.com> - 19.4.1-1
+- Update to 19.4.1
+- Scheduled prompts, runtime MCP management, and optional credential encryption
+- Improve token counts, compaction, prompt caching, and provider failover
+- Breaking: Jinja-style templates; nested subagents disabled by default
+- x64 native addons now require x86-64-v2; remove the separate AVX2 variant
+
 * Sun Nov 29 2026 vitrasti <vitrasti@protonmail.com> - 19.3.0-1
 - Update to 19.3.0
 - Compaction output token budget; default reserve compaction threshold capped at 690k tokens

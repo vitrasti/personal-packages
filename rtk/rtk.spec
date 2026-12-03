@@ -5,7 +5,7 @@
 %global __strip /bin/true
 
 Name:           rtk
-Version:        1.2.1
+Version:        1.3.0
 Release:        1%{?dist}
 Summary:        CLI proxy that reduces LLM token consumption by 60-90% on common dev commands
 
@@ -59,6 +59,11 @@ install -Dpm0755 rtk %{buildroot}%{_bindir}/rtk
 %{_bindir}/rtk
 
 %changelog
+* Thu Dec 03 2026 vitrasti <vitrasti@protonmail.com> - 1.3.0-1
+- Update to 1.3.0
+- Add Terraform, Nix, Ansible, and OpenTofu filters
+- Fix permission rules across joined commands and preserve command error output
+
 * Mon Nov 23 2026 vitrasti <vitrasti@protonmail.com> - 1.2.1-1
 - Update to 1.2.1
 - Bugfixes: cargo toolchain/prefix handling, Copilot hook without rtk,

@@ -1,7 +1,7 @@
 %global debug_package %{nil}
 
 Name:           lazygit
-Version:        0.66.3
+Version:        0.67.0
 Release:        1%{?dist}
 Summary:        Simple, pragmatic TUI (Terminal UI) frontend for GIT
 
@@ -75,6 +75,11 @@ install -Dpm 0644 %{name}.1 %{buildroot}%{_mandir}/man1/%{name}.1
 %endif
 
 %changelog
+* Thu Dec 03 2026 vitrasti <vitrasti@protonmail.com> - 0.67.0-1
+- Update to 0.67.0
+- Improve bisect, stacked branches, mouse resizing, and large-list performance
+- Fix undo/redo, worktree path filtering, and concurrent-instance history
+
 * Tue Nov 10 2026 vitrasti <vitrasti@protonmail.com> - 0.66.3-1
 - Update to 0.66.3
 

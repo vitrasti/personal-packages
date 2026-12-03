@@ -5,7 +5,7 @@
 %global __strip /bin/true
 
 Name:           opencode
-Version:        2.4.2
+Version:        2.4.3
 Release:        1%{?dist}
 Summary:        The open source AI coding agent built for the terminal
 
@@ -74,6 +74,11 @@ chmod 0644 \
 %{_datadir}/zsh/site-functions/_opencode
 
 %changelog
+* Thu Dec 03 2026 vitrasti <vitrasti@protonmail.com> - 2.4.3-1
+- Update to 2.4.3
+- Experimental session search and per-version MCP skill approvals
+- Fix built-in tools, MCP OAuth and connection leaks, ACP, and PTY cleanup
+
 * Sun Nov 29 2026 vitrasti <vitrasti@protonmail.com> - 2.4.2-1
 - Update to 2.4.2
 - GPT-6.2 system prompt; Esc takes back your last message when composer is empty

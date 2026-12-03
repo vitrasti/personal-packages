@@ -2,7 +2,7 @@
 %undefine _package_note_file
 
 Name:           mise
-Version:        2026.11.14
+Version:        2026.12.1
 Release:        1%{?dist}
 Summary:        Dev tools, env vars, and tasks in one CLI
 
@@ -10,8 +10,8 @@ License:        MIT
 URL:            https://github.com/jdx/mise
 Source0:        %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
 
-BuildRequires:  cargo
-BuildRequires:  rust >= 1.95
+BuildRequires:  cargo >= 1.97
+BuildRequires:  rust >= 1.97
 BuildRequires:  gcc
 BuildRequires:  cmake
 BuildRequires:  git
@@ -27,11 +27,10 @@ from the same configuration.
 %autosetup
 
 %install
-# aws-lc-sys 0.45.0's cc-builder -O0 guard for jitterentropy-base.c is broken
-# under cc 1.6.0 (env is snapshotted before the CFLAGS override applies), so
-# mock's -O2 CFLAGS wins and trips the file's hard #error. Disable the CPU
-# jitter entropy source: on Linux AWS-LC seeds its CSPRNG from getrandom(2),
-# so nothing is lost.
+# Retain the workaround for older aws-lc-sys/cc combinations that let
+# mock's -O2 CFLAGS override jitterentropy-base.c's required -O0. The
+# current aws-lc-sys still supports this switch. On Linux AWS-LC seeds
+# its CSPRNG from getrandom(2) without the optional CPU jitter source.
 export AWS_LC_SYS_NO_JITTER_ENTROPY=1
 export CARGO_PROFILE_RELEASE_BUILD_OVERRIDE_OPT_LEVEL=3
 # Drop self_update so package/rpm-ostree owns upgrades (required on immutable
@@ -42,7 +41,6 @@ RUSTFLAGS='-C strip=symbols' \
         --root=%{buildroot}%{_prefix} \
         --path=. \
         --locked \
-        --ignore-rust-version \
         --no-default-features \
         --features native-tls,vfox/vendored-lua
 rm -f %{buildroot}%{_prefix}/.crates.toml \
@@ -80,6 +78,13 @@ TOML
 %{_prefix}/lib/mise/mise-self-update-instructions.toml
 
 %changelog
+* Thu Dec 03 2026 vitrasti <vitrasti@protonmail.com> - 2026.12.1-1
+- Update to 2026.12.1
+- Require Rust/Cargo 1.97 and honor upstream rust-version checks
+- Keep self-update disabled and native TLS plus vendored Lua enabled
+- Security hardening, parallel task scripts, smarter monorepo affected selection
+- Breaking: ubi backend and deprecated config forms removed; new lockfiles use v5
+
 * Tue Nov 24 2026 vitrasti <vitrasti@protonmail.com> - 2026.11.14-1
 - Update to 2026.11.14
 

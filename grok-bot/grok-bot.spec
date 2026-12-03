@@ -28,13 +28,13 @@
 
 # Upstream release commit; artifacts are pinned to it. Find the current
 # one from the update feed (see build-command.md).
-%global upstream_commit bfb372966cec77c6ec2750957965f2a2268da17d
+%global upstream_commit ac942b3e91e8891c45b496c5a401c5be5ca37abd
 # sha256 of the upstream RPM (artifact pin, verified in %%prep; rpm 6
 # removed the standalone checksum tags from the spec syntax).
-%global upstream_sha256 18ea70a652f824ece391b05625d345137567bd613c6fd2ce9390247198d869c1
+%global upstream_sha256 6e88faa37de81093a15dbf62f73f2aef65fef14d5e352377482c68865f257d26
 
 Name:           grok-bot
-Version:        1.3.0
+Version:        1.6.0
 Release:        1%{?dist}
 Summary:        Grok Bot desktop agent
 
@@ -178,6 +178,11 @@ head -n1 %{buildroot}%{instdir}/resources/app.asar.unpacked/dist/deps/node-gyp-b
 %{_datadir}/icons/hicolor/512x512/apps/grok-bot.png
 
 %changelog
+* Thu Dec 03 2026 vitrasti <vitrasti@protonmail.com> - 1.6.0-1
+- Update to 1.6.0
+- Update pinned upstream commit and RPM sha256 checksum
+- Event-triggered routines, limited routine purchases, and voice-call fixes
+
 * Tue Nov 24 2026 vitrasti <vitrasti@protonmail.com> - 1.3.0-1
 - Update to 1.3.0
 - Update pinned upstream commit and RPM sha256 checksum

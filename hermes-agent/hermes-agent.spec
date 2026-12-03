@@ -2,7 +2,7 @@
 # Upstream GitHub tag is v plus the package version.
 
 Name:           hermes-agent
-Version:        0.23.4
+Version:        0.23.6
 Release:        1%{?dist}
 Summary:        The self-improving AI agent — creates skills from experience, improves them during use, and runs anywhere
 
@@ -76,6 +76,8 @@ Requires:       python3dist(packaging)
 Requires:       python3dist(markdown)
 Requires:       python3dist(pyjwt)
 Requires:       python3dist(cryptography)
+Requires:       python3dist(aiohttp)
+Requires:       python3dist(qrcode)
 Requires:       python3dist(urllib3)
 Requires:       python3dist(psutil)
 Requires:       python3dist(websockets)
@@ -211,6 +213,12 @@ export HERMES_OPTIONAL_SKILLS=%{buildroot}%{_datadir}/hermes-agent/optional-skil
 %{_libexecdir}/hermes-agent/desktop/
 
 %changelog
+* Thu Dec 03 2026 vitrasti <vitrasti@protonmail.com> - 0.23.6-1
+- Update to 0.23.6
+- Refresh dependency and desktop-update patches for the new source
+- Add aiohttp and qrcode dependencies for default messaging plugins
+- Upstream moves messaging integrations to plugins and removes ByteRover/RetainDB
+
 * Tue Nov 24 2026 vitrasti <vitrasti@protonmail.com> - 0.23.4-1
 - Update to 0.23.4
 

@@ -5,7 +5,7 @@
 %global _build_id_links none
 
 Name:           antigravity-cli
-Version:        1.5.20
+Version:        1.5.22
 Release:        1%{?dist}
 Summary:        Command-line interface for Google Antigravity
 
@@ -76,6 +76,11 @@ test "$(readlink %{buildroot}%{_bindir}/antigravity-cli)" = agy
 %{_libexecdir}/antigravity-cli/agy
 
 %changelog
+* Thu Dec 03 2026 vitrasti <vitrasti@protonmail.com> - 1.5.22-1
+- Update to 1.5.22
+- Add agy usage, atomic multi-edit operations, and mouse-enabled diffs
+- Fix long-session memory growth, compaction, sandbox startup, and subagent hangs
+
 * Mon Nov 30 2026 vitrasti <vitrasti@protonmail.com> - 1.5.20-1
 - Initial package for personal COPR, based on amazingakai/copr
 - Install official x86_64 and aarch64 standalone releases under /usr
