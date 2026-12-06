@@ -6,7 +6,7 @@
 %global __strip /bin/true
 
 Name:           pi
-Version:        1.7.0
+Version:        1.8.0
 Release:        1%{?dist}
 Summary:        AI coding agent CLI with read, bash, edit, write tools and session management
 
@@ -74,6 +74,14 @@ ln -s ../%{_lib}/pi/pi %{buildroot}%{_bindir}/pi
 %{_bindir}/pi
 
 %changelog
+
+* Sun Dec 06 2026 vitrasti <vitrasti@protonmail.com> - 1.8.0-1
+- Update to 1.8.0
+- Stateless MCP 2026-07-28 protocol support and mcp.json JSON schema
+- /model lists unloaded llama.cpp models from the Hugging Face cache
+- Breaking: Windows getShellConfig command transport via env var;
+  SessionManager.open session-dir semantics; openrouter-images API renamed
+
 * Sun Nov 29 2026 vitrasti <vitrasti@protonmail.com> - 1.7.0-1
 - Update to 1.7.0
 - Terminal session resume via OSC 7577 program resume protocol

@@ -22,7 +22,7 @@
 %undefine _package_note_file
 
 Name:           atuin
-Version:        18.25.1
+Version:        18.26.0
 Release:        1%{?dist}
 Summary:        Magical shell history
 
@@ -144,5 +144,12 @@ target/release/%{name} --version
 %config(noreplace) %{_sysconfdir}/profile.d/atuin.sh
 
 %changelog
+
+* Sun Dec 06 2026 vitrasti <vitrasti@protonmail.com> - 18.26.0-1
+- Update to 18.26.0
+- Native agent integrations with the /atuin pane
+- Redact credentials carried in cookies, API key headers and URL params
+- Import and thread fixes for Claude Code, Codex, Copilot and opencode
+
 * Tue Nov 24 2026 vitrasti <vitrasti@protonmail.com> - 18.25.1-1
 - Initial package for personal COPR (updated from Fedora's 18.12.1)

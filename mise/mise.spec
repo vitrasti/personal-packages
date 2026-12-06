@@ -2,7 +2,7 @@
 %undefine _package_note_file
 
 Name:           mise
-Version:        2026.12.1
+Version:        2026.12.3
 Release:        1%{?dist}
 Summary:        Dev tools, env vars, and tasks in one CLI
 
@@ -78,6 +78,13 @@ TOML
 %{_prefix}/lib/mise/mise-self-update-instructions.toml
 
 %changelog
+
+* Sun Dec 06 2026 vitrasti <vitrasti@protonmail.com> - 2026.12.3-1
+- Update to 2026.12.3
+- Experimental [skills] declarations from GitHub, pinned in mise.lock
+- pre/postuninstall hooks and per-tool cargo registry option
+- mise audit --monorepo and attestations_since for github: tools
+
 * Thu Dec 03 2026 vitrasti <vitrasti@protonmail.com> - 2026.12.1-1
 - Update to 2026.12.1
 - Require Rust/Cargo 1.97 and honor upstream rust-version checks

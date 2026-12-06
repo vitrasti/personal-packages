@@ -5,7 +5,7 @@
 %global __strip /bin/true
 
 Name:           opencode
-Version:        2.4.3
+Version:        2.4.5
 Release:        1%{?dist}
 Summary:        The open source AI coding agent built for the terminal
 
@@ -74,6 +74,13 @@ chmod 0644 \
 %{_datadir}/zsh/site-functions/_opencode
 
 %changelog
+
+* Sun Dec 06 2026 vitrasti <vitrasti@protonmail.com> - 2.4.5-1
+- Update to 2.4.5
+- MCP servers survive dropped connections and reconnect lazily
+- New question UI in Desktop, on by default; Run now for timer automations
+- Markdown math rendering in the TUI; ripgrep 16.0.0 bundled
+
 * Thu Dec 03 2026 vitrasti <vitrasti@protonmail.com> - 2.4.3-1
 - Update to 2.4.3
 - Experimental session search and per-version MCP skill approvals

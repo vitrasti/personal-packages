@@ -11,7 +11,7 @@
 %global instdir %{_prefix}/lib/%{name}
 
 Name:           opencode-desktop
-Version:        2.4.3
+Version:        2.4.5
 Release:        1%{?dist}
 Summary:        OpenCode desktop client for the terminal AI coding agent
 
@@ -107,6 +107,13 @@ test "$(sha256sum < payload/opt/OpenCode/resources/app.asar)" = \
 %{_metainfodir}/ai.opencode.desktop.metainfo.xml
 
 %changelog
+
+* Sun Dec 06 2026 vitrasti <vitrasti@protonmail.com> - 2.4.5-1
+- Update to 2.4.5
+- New question UI for answering agent questions, on by default
+- Run timer automations immediately from the automations list
+- Faster OpenCode sign-in and fixed Windows delta updates
+
 * Thu Dec 03 2026 vitrasti <vitrasti@protonmail.com> - 2.4.3-1
 - Update to 2.4.3
 - Add Automations management, new themes, and OpenMono as the default font

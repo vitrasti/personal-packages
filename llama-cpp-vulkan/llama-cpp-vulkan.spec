@@ -4,11 +4,11 @@
 # collected; enable buildroot networking for that.
 # References: sneed/llama-cpp-vulkan and lacamar/arm64-misc on COPR.
 %global upstream_tag v%{version}
-%global llama_build_number 12774
-%global llama_build_commit 171527522610996f5f0acf12334e185156ca8f44
+%global llama_build_number 12977
+%global llama_build_commit 1579b02545274244eb159d204218d8dfab37baf0
 # sha256 of the official llama-bN-ui.tar.gz asset for llama_build_number.
 # Update this whenever llama_build_number changes.
-%global ui_sha256 34086970c7d2b914cba714add3ed323916097e3376d3147d8e9b5c984ccf377a
+%global ui_sha256 5808e23802e2933cee37d8ac9a38acf1c6d1163620bb254b33df088af5956bf9
 %global privlibdir %{_libdir}/%{name}
 # Keep bundled ggml/llama libraries private to this application. Their internal
 # dependencies are satisfied by this RPM, not by another ggml consumer.
@@ -16,8 +16,8 @@
 %global __requires_exclude ^lib(ggml[^ ]*|llama[^ ]*|mtmd)[.]so.*$
 
 Name:           llama-cpp-vulkan
-Version:        1.1.0
-Release:        3%{?dist}
+Version:        1.1.1
+Release:        1%{?dist}
 Summary:        Local LLM inference tools and HTTP server with Vulkan acceleration
 # Includes bundled C/C++ code and the compiled, locked upstream Web UI.
 License:        MIT AND Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND ISC AND 0BSD AND Zlib AND CC0-1.0 AND Unlicense AND OFL-1.1 AND BlueOak-1.0.0 AND MPL-2.0 AND LGPL-3.0-or-later AND Python-2.0 AND CC-BY-4.0
@@ -181,6 +181,14 @@ PY
 %{privlibdir}/lib*.so*
 
 %changelog
+
+* Sun Dec 06 2026 vitrasti <vitrasti@protonmail.com> - 1.1.1-1
+- Update to 1.1.1
+- New models: Qwen4-35B-A3B, Amazon Ergo 1.1T MoE, MiniCPM5, Apertus v1.5
+- Background tasks for the shell tool in llama-server; ggml v1.2.0
+- Update build number and commit to match upstream release tag b12977
+- Update the matching b12977 Web UI asset and pinned sha256 checksum
+
 * Mon Nov 30 2026 vitrasti <vitrasti@protonmail.com> - 1.1.0-3
 - npm ci: use --legacy-peer-deps; the 1.1.0 lock file fails npm 10's
   sync check (optional @sveltejs/kit peer of runed re-resolves to 2.70.4)

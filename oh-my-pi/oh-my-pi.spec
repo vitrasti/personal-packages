@@ -3,7 +3,7 @@
 %global __strip /bin/true
 
 Name:           oh-my-pi
-Version:        19.4.1
+Version:        19.4.5
 Release:        1%{?dist}
 Summary:        Terminal coding agent with code intelligence and native tools
 
@@ -81,6 +81,12 @@ test -s %{buildroot}%{_datadir}/fish/vendor_completions.d/omp.fish
 %{_datadir}/fish/vendor_completions.d/omp.fish
 
 %changelog
+
+* Sun Dec 06 2026 vitrasti <vitrasti@protonmail.com> - 19.4.5-1
+- Update to 19.4.5
+- /tree branches graph and folded /resume branch rows
+- usage.refreshInterval setting and auth-broker version exchange
+
 * Thu Dec 03 2026 vitrasti <vitrasti@protonmail.com> - 19.4.1-1
 - Update to 19.4.1
 - Scheduled prompts, runtime MCP management, and optional credential encryption

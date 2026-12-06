@@ -1,5 +1,5 @@
 Name:		signal-desktop
-Version:	8.36.0
+Version:	8.37.0
 Release:	1%{?dist}
 Summary:	Private messaging from your desktop
 License:	GPLv3
@@ -124,6 +124,11 @@ done
 %{_datadir}/*
 
 %changelog
+
+* Sun Dec 06 2026 vitrasti <vitrasti@protonmail.com> - 8.37.0-1
+- Update to 8.37.0
+- Small tweaks, bug fixes and performance enhancements
+
 * Mon Nov 23 2026 vitrasti <vitrasti@protonmail.com> - 8.36.0-1
 - Update to 8.36.0
 - Upstream: favorite sticker packs

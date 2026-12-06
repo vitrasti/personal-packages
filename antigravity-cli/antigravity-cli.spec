@@ -5,7 +5,7 @@
 %global _build_id_links none
 
 Name:           antigravity-cli
-Version:        1.5.22
+Version:        1.5.25
 Release:        1%{?dist}
 Summary:        Command-line interface for Google Antigravity
 
@@ -76,6 +76,13 @@ test "$(readlink %{buildroot}%{_bindir}/antigravity-cli)" = agy
 %{_libexecdir}/antigravity-cli/agy
 
 %changelog
+
+* Sun Dec 06 2026 vitrasti <vitrasti@protonmail.com> - 1.5.25-1
+- Update to 1.5.25
+- Opt-in Kitty graphics passthrough inside tmux
+- Editable setup script step for cloud projects in remote-agent sessions
+- Many Remote Control connection and rendering fixes
+
 * Thu Dec 03 2026 vitrasti <vitrasti@protonmail.com> - 1.5.22-1
 - Update to 1.5.22
 - Add agy usage, atomic multi-edit operations, and mouse-enabled diffs
