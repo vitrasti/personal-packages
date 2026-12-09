@@ -5,7 +5,7 @@
 %global _build_id_links none
 
 Name:           antigravity-cli
-Version:        1.5.25
+Version:        1.5.27
 Release:        1%{?dist}
 Summary:        Command-line interface for Google Antigravity
 
@@ -76,6 +76,15 @@ test "$(readlink %{buildroot}%{_bindir}/antigravity-cli)" = agy
 %{_libexecdir}/antigravity-cli/agy
 
 %changelog
+
+* Wed Dec 09 2026 vitrasti <vitrasti@protonmail.com> - 1.5.27-1
+- Update to 1.5.27
+- Multimodal audio, video and PDF prompt support in agy acp
+- Local security hardening: shell commands and plugin sidecars can no
+  longer invoke sign-in, plan/project selection or user-data deletion
+  on the CLI's local server
+- Faster /plugin, /resume and /diff; fixed long conversations sticking
+  with tool-call-not-found errors
 
 * Sun Dec 06 2026 vitrasti <vitrasti@protonmail.com> - 1.5.25-1
 - Update to 1.5.25

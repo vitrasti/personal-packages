@@ -2,7 +2,7 @@
 %undefine _package_note_file
 
 Name: starship
-Version: 1.27.0
+Version: 1.28.0
 Release: 1%{?dist}
 Summary: Minimal, blazing-fast, and infinitely customizable prompt for any shell!
 
@@ -45,6 +45,13 @@ rm -f %{buildroot}%{_prefix}/.crates.toml \
 %{_bindir}/%{name}
 
 %changelog
+* Wed Dec 09 2026 vitrasti <vitrasti@protonmail.com> - 1.28.0
+- Update to 1.28.0
+- SECURITY: fixes for GHSA-pm3v-fg6w-qmc6, GHSA-r2hw-7cvg-2mf3 and
+  GHSA-xx2g-fvcw-25r5
+- Scaleway support; aws module shows when a credential server is in
+  use; battery paused_symbol
+
 * Mon Oct 19 2026 vitrasti <vitrasti@protonmail.com> - 1.27.0
 - Update to 1.27.0
 

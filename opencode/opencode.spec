@@ -5,7 +5,7 @@
 %global __strip /bin/true
 
 Name:           opencode
-Version:        2.4.5
+Version:        2.5.0
 Release:        1%{?dist}
 Summary:        The open source AI coding agent built for the terminal
 
@@ -74,6 +74,14 @@ chmod 0644 \
 %{_datadir}/zsh/site-functions/_opencode
 
 %changelog
+
+* Wed Dec 09 2026 vitrasti <vitrasti@protonmail.com> - 2.5.0-1
+- Update to 2.5.0
+- Remote MCP servers share one pooled connection across directories
+  (opt out with pool: false)
+- Copilot Auto tier variants (Efficiency, Balance, Intelligence)
+- Stricter plugin.use policy: Git/URL plugins need an allow rule for
+  their exact source; wildcards no longer match them
 
 * Sun Dec 06 2026 vitrasti <vitrasti@protonmail.com> - 2.4.5-1
 - Update to 2.4.5

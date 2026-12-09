@@ -11,7 +11,7 @@
 %global instdir %{_prefix}/lib/%{name}
 
 Name:           opencode-desktop
-Version:        2.4.5
+Version:        2.5.0
 Release:        1%{?dist}
 Summary:        OpenCode desktop client for the terminal AI coding agent
 
@@ -107,6 +107,12 @@ test "$(sha256sum < payload/opt/OpenCode/resources/app.asar)" = \
 %{_metainfodir}/ai.opencode.desktop.metainfo.xml
 
 %changelog
+
+* Wed Dec 09 2026 vitrasti <vitrasti@protonmail.com> - 2.5.0-1
+- Update to 2.5.0
+- Home search finds sessions by title across the whole server
+- Pooled connections for remote MCP servers across directories
+- Stricter plugin.use policy for Git/URL plugin sources
 
 * Sun Dec 06 2026 vitrasti <vitrasti@protonmail.com> - 2.4.5-1
 - Update to 2.4.5

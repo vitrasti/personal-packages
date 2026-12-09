@@ -6,7 +6,7 @@
 %global __strip /bin/true
 
 Name:           signal-cli
-Version:        0.14.10
+Version:        0.14.11
 Release:        1%{?dist}
 Summary:        Commandline interface for the Signal messenger
 
@@ -52,6 +52,12 @@ install -Dpm0755 signal-cli %{buildroot}%{_bindir}/signal-cli
 %{_bindir}/signal-cli
 
 %changelog
+* Wed Dec 09 2026 vitrasti <vitrasti@protonmail.com> - 0.14.11-1
+- Update to 0.14.11
+- Bug fixes: reject malformed mentions, text styles, stickers and
+  poll questions; keep SSE events received before the first client
+  connects; honour disabled typing indicators
+
 * Tue Nov 10 2026 vitrasti <vitrasti@protonmail.com> - 0.14.10-1
 - Update to 0.14.10
 

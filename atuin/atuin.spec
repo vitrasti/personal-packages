@@ -22,7 +22,7 @@
 %undefine _package_note_file
 
 Name:           atuin
-Version:        18.26.0
+Version:        18.27.0
 Release:        1%{?dist}
 Summary:        Magical shell history
 
@@ -144,6 +144,13 @@ target/release/%{name} --version
 %config(noreplace) %{_sysconfdir}/profile.d/atuin.sh
 
 %changelog
+
+* Wed Dec 09 2026 vitrasti <vitrasti@protonmail.com> - 18.27.0-1
+- Update to 18.27.0
+- Bug-fix release: FTS5 search, daemon index loading, pty-proxy and
+  shell-integration fixes
+- Retry transient record upload failures; honour store_failed for
+  negative exit codes and daemon mode
 
 * Sun Dec 06 2026 vitrasti <vitrasti@protonmail.com> - 18.26.0-1
 - Update to 18.26.0

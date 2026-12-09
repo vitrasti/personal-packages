@@ -2,7 +2,7 @@
 %undefine _package_note_file
 
 Name:           mise
-Version:        2026.12.3
+Version:        2026.12.5
 Release:        1%{?dist}
 Summary:        Dev tools, env vars, and tasks in one CLI
 
@@ -78,6 +78,11 @@ TOML
 %{_prefix}/lib/mise/mise-self-update-instructions.toml
 
 %changelog
+
+* Wed Dec 09 2026 vitrasti <vitrasti@protonmail.com> - 2026.12.5-1
+- Update to 2026.12.5
+- Warn when a file task has #USAGE lines that are ignored
+- Registry adds microsoft/tgrep (trigram-indexed grep)
 
 * Sun Dec 06 2026 vitrasti <vitrasti@protonmail.com> - 2026.12.3-1
 - Update to 2026.12.3
