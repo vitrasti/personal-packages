@@ -7,7 +7,7 @@
 %global rustflags_debuginfo 0
 
 Name:           zed
-Version:        1.31.0
+Version:        1.32.0
 Release:        1%{?dist}
 Summary:        High-performance, multiplayer code editor
 
@@ -105,6 +105,12 @@ install -Dm644 %{appid}.metainfo.xml %{buildroot}%{_metainfodir}/%{appid}.metain
 %{_metainfodir}/%{appid}.metainfo.xml
 
 %changelog
+* Wed Dec 10 2026 vitrasti <vitrasti@protonmail.com> - 1.32.0-1
+- Update to 1.32.0
+- Compare new themes against the current one in the theme picker
+- Switch between staged and unstaged changes in single-file Git diff
+- Performance: more responsive editing/rendering, lower memory use
+
 * Thu Dec 03 2026 vitrasti <vitrasti@protonmail.com> - 1.31.0-1
 - Update to 1.31.0
 - Per-thread agent settings, remote global skills, faster scanning and rendering

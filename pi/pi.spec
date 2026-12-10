@@ -6,7 +6,7 @@
 %global __strip /bin/true
 
 Name:           pi
-Version:        1.8.0
+Version:        1.9.0
 Release:        1%{?dist}
 Summary:        AI coding agent CLI with read, bash, edit, write tools and session management
 
@@ -74,6 +74,12 @@ ln -s ../%{_lib}/pi/pi %{buildroot}%{_bindir}/pi
 %{_bindir}/pi
 
 %changelog
+
+* Wed Dec 10 2026 vitrasti <vitrasti@protonmail.com> - 1.9.0-1
+- Update to 1.9.0
+- Google AI Ultra plan sign-in (/login google-ai-ultra)
+- Codemode scripts can look up namespaces and tools with api()
+- /model shows ranked, labelled models incl. llama.cpp presets
 
 * Sun Dec 06 2026 vitrasti <vitrasti@protonmail.com> - 1.8.0-1
 - Update to 1.8.0

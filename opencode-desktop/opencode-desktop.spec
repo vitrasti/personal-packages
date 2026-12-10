@@ -11,7 +11,7 @@
 %global instdir %{_prefix}/lib/%{name}
 
 Name:           opencode-desktop
-Version:        2.5.0
+Version:        2.5.1
 Release:        1%{?dist}
 Summary:        OpenCode desktop client for the terminal AI coding agent
 
@@ -107,6 +107,11 @@ test "$(sha256sum < payload/opt/OpenCode/resources/app.asar)" = \
 %{_metainfodir}/ai.opencode.desktop.metainfo.xml
 
 %changelog
+
+* Wed Dec 10 2026 vitrasti <vitrasti@protonmail.com> - 2.5.1-1
+- Update to 2.5.1
+- Faster desktop tab strip with many open tabs
+- Composer model/agent pickers follow changes from other clients
 
 * Wed Dec 09 2026 vitrasti <vitrasti@protonmail.com> - 2.5.0-1
 - Update to 2.5.0

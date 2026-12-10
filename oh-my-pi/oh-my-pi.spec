@@ -3,7 +3,7 @@
 %global __strip /bin/true
 
 Name:           oh-my-pi
-Version:        19.4.9
+Version:        19.4.10
 Release:        1%{?dist}
 Summary:        Terminal coding agent with code intelligence and native tools
 
@@ -81,6 +81,12 @@ test -s %{buildroot}%{_datadir}/fish/vendor_completions.d/omp.fish
 %{_datadir}/fish/vendor_completions.d/omp.fish
 
 %changelog
+
+* Wed Dec 10 2026 vitrasti <vitrasti@protonmail.com> - 19.4.10-1
+- Update to 19.4.10
+- Sign in with Google (AI Ultra) for plan-based Gemini access
+- Image generation/editing via Antigravity CLI login
+- ShakeConfig.thinkingSavings to drop whole thinking blocks
 
 * Wed Dec 09 2026 vitrasti <vitrasti@protonmail.com> - 19.4.9-1
 - Update to 19.4.9
