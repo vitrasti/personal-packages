@@ -28,13 +28,14 @@
 
 # Upstream release commit; artifacts are pinned to it. Find the current
 # one from the update feed (see build-command.md).
-%global upstream_commit ac942b3e91e8891c45b496c5a401c5be5ca37abd
+%global upstream_commit 0076fb5d2e11c009908f1dc4476e7be70d373fa9
 # sha256 of the upstream RPM (artifact pin, verified in %%prep; rpm 6
-# removed the standalone checksum tags from the spec syntax).
-%global upstream_sha256 6e88faa37de81093a15dbf62f73f2aef65fef14d5e352377482c68865f257d26
+# removed the standalone checksum tags from the spec syntax). Computed
+# locally: the update feed's sha256hash covers the AppImage, not the RPM.
+%global upstream_sha256 cc95b9a7711dfd07fee02d6af9f73822d77825681c4b51b0f1afdc9ef43fc9c6
 
 Name:           grok-bot
-Version:        1.6.0
+Version:        1.10.1
 Release:        1%{?dist}
 Summary:        Grok Bot desktop agent
 
@@ -61,6 +62,10 @@ Requires:       libnotify
 Requires:       libuuid
 Requires:       libsecret
 Requires:       libdrm
+# Upstream's RPM requires these directly as of 1.10.1.
+Requires:       at-spi2-core
+Requires:       gtk3
+Requires:       nss
 # StatusNotifier tray icon on desktops without a legacy tray.
 Recommends:     libappindicator
 # Parity with upstream: the executable was named "sand" before 0.24.
@@ -178,6 +183,11 @@ head -n1 %{buildroot}%{instdir}/resources/app.asar.unpacked/dist/deps/node-gyp-b
 %{_datadir}/icons/hicolor/512x512/apps/grok-bot.png
 
 %changelog
+* Wed Dec 10 2026 vitrasti <vitrasti@protonmail.com> - 1.10.1-1
+- Update to 1.10.1
+- Update pinned upstream commit and RPM sha256 checksum
+- Add at-spi2-core, gtk3 and nss requires added upstream
+
 * Thu Dec 03 2026 vitrasti <vitrasti@protonmail.com> - 1.6.0-1
 - Update to 1.6.0
 - Update pinned upstream commit and RPM sha256 checksum
