@@ -218,6 +218,8 @@ export HERMES_OPTIONAL_SKILLS=%{buildroot}%{_datadir}/hermes-agent/optional-skil
 - Update to 1.0.0 ("Olympus" milestone release)
 - Refresh relax-deps.patch for 1.0.0; add defusedxml core dependency
   (hardened XML parsing) and its python3dist requirement
+- Refresh node22-engines.patch context for upstream devDependencies
+  reshuffle so it applies cleanly with strict --fuzz=0
 - optional-mcps directory is gone upstream; the install guard already
   handles it
 

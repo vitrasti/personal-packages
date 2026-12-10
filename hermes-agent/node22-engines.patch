@@ -1,7 +1,7 @@
 --- a/package.json
 +++ b/package.json
-@@ -41,7 +41,7 @@
-     "typescript-eslint": "8.71.1"
+@@ -40,7 +40,7 @@
+     "typescript": "6.0.3"
    },
    "engines": {
 -    "node": ">=26",
