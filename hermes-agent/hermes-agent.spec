@@ -2,7 +2,7 @@
 # Upstream GitHub tag is v plus the package version.
 
 Name:           hermes-agent
-Version:        0.23.6
+Version:        1.0.0
 Release:        1%{?dist}
 Summary:        The self-improving AI agent — creates skills from experience, improves them during use, and runs anywhere
 
@@ -73,6 +73,7 @@ Requires:       python3dist(prompt-toolkit)
 Requires:       python3dist(croniter)
 Requires:       python3dist(snowballstemmer)
 Requires:       python3dist(packaging)
+Requires:       python3dist(defusedxml)
 Requires:       python3dist(markdown)
 Requires:       python3dist(pyjwt)
 Requires:       python3dist(cryptography)
@@ -213,6 +214,13 @@ export HERMES_OPTIONAL_SKILLS=%{buildroot}%{_datadir}/hermes-agent/optional-skil
 %{_libexecdir}/hermes-agent/desktop/
 
 %changelog
+* Wed Dec 09 2026 vitrasti <vitrasti@protonmail.com> - 1.0.0-1
+- Update to 1.0.0 ("Olympus" milestone release)
+- Refresh relax-deps.patch for 1.0.0; add defusedxml core dependency
+  (hardened XML parsing) and its python3dist requirement
+- optional-mcps directory is gone upstream; the install guard already
+  handles it
+
 * Thu Dec 03 2026 vitrasti <vitrasti@protonmail.com> - 0.23.6-1
 - Update to 0.23.6
 - Refresh dependency and desktop-update patches for the new source
