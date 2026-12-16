@@ -1,6 +1,6 @@
 --- a/hermes_cli/config.py
 +++ b/hermes_cli/config.py
-@@ -253,7 +253,7 @@
+@@ -248,7 +248,7 @@
  # "apt" is the Termux APT distribution identifier, not a generic Debian/Ubuntu signal; another
  # APT distribution needs its own method. "home-manager" is listed because the managed marker can
  # return it and a stamp must name every method this function returns.
@@ -9,7 +9,7 @@
  
  
  def _install_method_stamp(path: Path) -> Optional[str]:
-@@ -331,6 +331,7 @@
+@@ -326,6 +326,7 @@
  _UPDATE_COMMAND_BY_METHOD = {
      "docker": "docker pull nousresearch/hermes-agent:latest",
      "apt": "pkg upgrade hermes-agent",  # "apt" == Termux APT by contract; uses Termux's `pkg`.
@@ -19,7 +19,7 @@
  
 --- a/hermes_cli/update_contract.py
 +++ b/hermes_cli/update_contract.py
-@@ -44,7 +44,18 @@
+@@ -49,7 +49,18 @@
      if message is not None:
          text = message(command)
      else:
@@ -39,7 +39,7 @@
      return UpdateRefusal(code=code, message=text, update_command=command)
  
  
-@@ -139,8 +150,8 @@
+@@ -144,8 +155,8 @@
          method = detect_install_method(project_root)
          if method == "docker":
              return _refusal("docker", method)
@@ -49,13 +49,13 @@
 +            return _refusal("rpm" if method == "rpm" else method if method == "apt" else "nix", method)
      except Exception as exc:
          logger.debug("Install-method admission check failed: %s", exc)
-     return None
---- a/hermes_cli/main.py
-+++ b/hermes_cli/main.py
-@@ -2279,6 +2279,13 @@
+ 
+--- a/hermes_cli/uninstall.py
++++ b/hermes_cli/uninstall.py
+@@ -842,6 +842,13 @@
  
      if not getattr(args, "yes", False) and not getattr(args, "dry_run", False):
-         _require_tty("uninstall")
+         require_tty("uninstall")
 +    from hermes_cli.config import detect_install_method
 +
 +    if detect_install_method() == "rpm":
@@ -63,6 +63,6 @@
 +        print("On Fedora Kinoite: sudo rpm-ostree uninstall hermes-agent")
 +        print("On Fedora CoreOS / bootc: rebuild the image without the package.")
 +        return
-     from hermes_cli.uninstall import run_uninstall
- 
      run_uninstall(args)
+ 
+ 

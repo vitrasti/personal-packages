@@ -3,7 +3,7 @@
 # access during builds).
 
 Name:           bitwarden
-Version:        2026.11.0
+Version:        2026.11.1
 Release:        1%{?dist}
 Summary:        Bitwarden Desktop
 License:        GPL-3.0-only
@@ -48,7 +48,7 @@ and other immutable Fedora variants.
 curl -L -o bitwarden.rpm "https://github.com/bitwarden/clients/releases/download/desktop-v%{version}/bit-Bitwarden-%{version}-x86_64.rpm"
 # Pin the upstream RPM checksum. Update this on every version bump
 # (sha256sum Bitwarden-%{version}-x86_64.rpm).
-echo "66c3be26c25b5353430722b1858e946fcfd7a2f53d3b2ca7a087319a67d51122  bitwarden.rpm" | sha256sum -c -
+echo "930bc94d766e8c8bc9457b8a457128b2587fb49cdabe0240ee58513f64c8e1d0  bitwarden.rpm" | sha256sum -c -
 
 %install
 mkdir -p %{buildroot}
@@ -84,6 +84,10 @@ chmod 4755 %{buildroot}%{instdir}/chrome-sandbox
 %{_datadir}/icons/hicolor/*/apps/bitwarden.png
 
 %changelog
+* Wed Dec 16 2026 vitrasti <vitrasti@protonmail.com> - 2026.11.1-1
+- Update to 2026.11.1 (security improvements, Linux tray icon & browser integration fixes)
+- Update pinned sha256 checksum for upstream RPM
+
 * Mon Nov 23 2026 vitrasti <vitrasti@protonmail.com> - 2026.11.0-1
 - Update to 2026.11.0
 - Update pinned sha256 checksum for upstream RPM

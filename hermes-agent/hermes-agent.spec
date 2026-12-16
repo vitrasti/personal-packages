@@ -2,7 +2,7 @@
 # Upstream GitHub tag is v plus the package version.
 
 Name:           hermes-agent
-Version:        1.0.0
+Version:        1.0.5
 Release:        1%{?dist}
 Summary:        The self-improving AI agent — creates skills from experience, improves them during use, and runs anywhere
 
@@ -214,6 +214,11 @@ export HERMES_OPTIONAL_SKILLS=%{buildroot}%{_datadir}/hermes-agent/optional-skil
 %{_libexecdir}/hermes-agent/desktop/
 
 %changelog
+* Wed Dec 16 2026 vitrasti <vitrasti@protonmail.com> - 1.0.5-1
+- Update to 1.0.5
+- Refresh managed-update.patch for 1.0.5 (uninstall handler moved to uninstall.py,
+  updated update_contract.py context)
+
 * Wed Dec 09 2026 vitrasti <vitrasti@protonmail.com> - 1.0.0-1
 - Update to 1.0.0 ("Olympus" milestone release)
 - Refresh relax-deps.patch for 1.0.0; add defusedxml core dependency

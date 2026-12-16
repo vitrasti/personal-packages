@@ -16,8 +16,8 @@ podman run --rm \
     dnf -y install rpm-build cpio curl sed
     cp /package/grok-bot.spec /work/rpmbuild/SPECS/
     curl -fL --retry 3 \
-      -o /work/rpmbuild/SOURCES/grok-bot-1.10.1-1.x86_64.rpm \
-      https://downloads.cursor.com/grokbot/stable/0076fb5d2e11c009908f1dc4476e7be70d373fa9/linux/x64/grok-bot-1.10.1-1.x86_64.rpm
+      -o /work/rpmbuild/SOURCES/grok-bot-1.11.3-1.x86_64.rpm \
+      https://downloads.cursor.com/grokbot/stable/54b433c79d03a12404eb11ca3cb74992591d2e8a/linux/x64/grok-bot-1.11.3-1.x86_64.rpm
     rpmbuild -bb \
       --define "_topdir /work/rpmbuild" \
       /work/rpmbuild/SPECS/grok-bot.spec
@@ -26,10 +26,10 @@ podman run --rm \
 
 `rpmbuild` does not fetch URL sources for a local `-bb` build, so the script stages the upstream RPM in SOURCES first (COPR fetches it automatically when building the spec). `%prep` verifies the staged artifact against `%global upstream_sha256`. The build needs only `rpm-build`, `cpio`, and `curl`, and `%check` is the meaningful gate: it verifies the relocated executable, the byte-identical `app.asar`, the `4755` sandbox mode, the wrapper, the desktop entry, the rewritten AppArmor profile path, the COPR update marker, and the absence of any stale `/opt/Grok Bot` reference in the payload. A successful build proves the RPM was assembled correctly; installing it is still a separate step.
 
-The RPM is written to `grok-bot/tmp/rpmbuild/RPMS/x86_64/grok-bot-1.10.1-1.fc44.x86_64.rpm`. Inspect it without installing:
+The RPM is written to `grok-bot/tmp/rpmbuild/RPMS/x86_64/grok-bot-1.11.3-1.fc44.x86_64.rpm`. Inspect it without installing:
 
 ```bash
-RPM=grok-bot/tmp/rpmbuild/RPMS/x86_64/grok-bot-1.10.1-1.fc44.x86_64.rpm
+RPM=grok-bot/tmp/rpmbuild/RPMS/x86_64/grok-bot-1.11.3-1.fc44.x86_64.rpm
 rpm -qlp "$RPM" | rg '^/usr/lib/grok-bot/(grok-bot|chrome-sandbox)$|^/(usr/bin|etc/yum\.repos\.d|usr/share/applications|usr/share/icons)/'
 rpm -qlp "$RPM" | rg -q '^/opt/' && echo 'unexpected /opt payload' && exit 1
 rpm -qlp --dump "$RPM" | awk '$1 ~ /chrome-sandbox$/ {print $5, $6, $7}'   # expect 0104755 root root
@@ -62,11 +62,11 @@ podman run --rm \
     dnf -y install rpm-build cpio curl
     cp /package/grok-bot.spec /work/rpmbuild/SPECS/
     curl -fL --retry 3 \
-      -o /work/rpmbuild/SOURCES/grok-bot-1.10.1-1.x86_64.rpm \
-      https://downloads.cursor.com/grokbot/stable/0076fb5d2e11c009908f1dc4476e7be70d373fa9/linux/x64/grok-bot-1.10.1-1.x86_64.rpm
+      -o /work/rpmbuild/SOURCES/grok-bot-1.11.3-1.x86_64.rpm \
+      https://downloads.cursor.com/grokbot/stable/54b433c79d03a12404eb11ca3cb74992591d2e8a/linux/x64/grok-bot-1.11.3-1.x86_64.rpm
     rpmbuild -bs --define "_topdir /work/rpmbuild" /work/rpmbuild/SPECS/grok-bot.spec
   '
-copr build vitrasti/personal-packages grok-bot/tmp/rpmbuild/SRPMS/grok-bot-1.10.1-1.fc44.src.rpm
+copr build vitrasti/personal-packages grok-bot/tmp/rpmbuild/SRPMS/grok-bot-1.11.3-1.fc44.src.rpm
 ```
 
 The SRPM embeds the ~98 MB upstream RPM as a local source (that is why the build container fetches it again). COPR rebuilds the spec in each of the project's chroots with its own `%dist`, so one SRPM serves all four targets.

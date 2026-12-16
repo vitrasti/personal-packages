@@ -3,7 +3,7 @@
 %global __strip /bin/true
 
 Name:           oh-my-pi
-Version:        19.4.10
+Version:        19.7.0
 Release:        1%{?dist}
 Summary:        Terminal coding agent with code intelligence and native tools
 
@@ -81,6 +81,9 @@ test -s %{buildroot}%{_datadir}/fish/vendor_completions.d/omp.fish
 %{_datadir}/fish/vendor_completions.d/omp.fish
 
 %changelog
+
+* Wed Dec 16 2026 vitrasti <vitrasti@protonmail.com> - 19.7.0-1
+- Update to 19.7.0
 
 * Wed Dec 10 2026 vitrasti <vitrasti@protonmail.com> - 19.4.10-1
 - Update to 19.4.10

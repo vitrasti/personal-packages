@@ -5,7 +5,7 @@
 %global _build_id_links none
 
 Name:           antigravity-cli
-Version:        1.5.27
+Version:        1.5.32
 Release:        1%{?dist}
 Summary:        Command-line interface for Google Antigravity
 
@@ -76,6 +76,9 @@ test "$(readlink %{buildroot}%{_bindir}/antigravity-cli)" = agy
 %{_libexecdir}/antigravity-cli/agy
 
 %changelog
+
+* Wed Dec 16 2026 vitrasti <vitrasti@protonmail.com> - 1.5.32-1
+- Update to 1.5.32
 
 * Wed Dec 09 2026 vitrasti <vitrasti@protonmail.com> - 1.5.27-1
 - Update to 1.5.27

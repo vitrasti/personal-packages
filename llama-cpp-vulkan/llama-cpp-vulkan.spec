@@ -4,11 +4,11 @@
 # collected; enable buildroot networking for that.
 # References: sneed/llama-cpp-vulkan and lacamar/arm64-misc on COPR.
 %global upstream_tag v%{version}
-%global llama_build_number 12977
-%global llama_build_commit 1579b02545274244eb159d204218d8dfab37baf0
+%global llama_build_number 13368
+%global llama_build_commit 7b923e60af99239b876f33c192b736623ab573cf
 # sha256 of the official llama-bN-ui.tar.gz asset for llama_build_number.
 # Update this whenever llama_build_number changes.
-%global ui_sha256 5808e23802e2933cee37d8ac9a38acf1c6d1163620bb254b33df088af5956bf9
+%global ui_sha256 9b8560c2acd252181c10924d99081cd85c529106b3fd5c9ee27090ab4544fd1a
 %global privlibdir %{_libdir}/%{name}
 # Keep bundled ggml/llama libraries private to this application. Their internal
 # dependencies are satisfied by this RPM, not by another ggml consumer.
@@ -16,7 +16,7 @@
 %global __requires_exclude ^lib(ggml[^ ]*|llama[^ ]*|mtmd)[.]so.*$
 
 Name:           llama-cpp-vulkan
-Version:        1.1.1
+Version:        1.2.0
 Release:        1%{?dist}
 Summary:        Local LLM inference tools and HTTP server with Vulkan acceleration
 # Includes bundled C/C++ code and the compiled, locked upstream Web UI.
@@ -181,6 +181,10 @@ PY
 %{privlibdir}/lib*.so*
 
 %changelog
+
+* Wed Dec 16 2026 vitrasti <vitrasti@protonmail.com> - 1.2.0-1
+- Update to 1.2.0 (b13368, ggml v1.3.0)
+- Update pinned UI asset sha256 checksum
 
 * Sun Dec 06 2026 vitrasti <vitrasti@protonmail.com> - 1.1.1-1
 - Update to 1.1.1

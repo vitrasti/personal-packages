@@ -2,7 +2,7 @@
 %undefine _package_note_file
 
 Name:           mise
-Version:        2026.12.6
+Version:        2026.12.10
 Release:        1%{?dist}
 Summary:        Dev tools, env vars, and tasks in one CLI
 
@@ -78,6 +78,9 @@ TOML
 %{_prefix}/lib/mise/mise-self-update-instructions.toml
 
 %changelog
+
+* Wed Dec 16 2026 vitrasti <vitrasti@protonmail.com> - 2026.12.10-1
+- Update to 2026.12.10 (security fixes for extract_max_ratio and GitHub OAuth token scoping)
 
 * Wed Dec 10 2026 vitrasti <vitrasti@protonmail.com> - 2026.12.6-1
 - Update to 2026.12.6

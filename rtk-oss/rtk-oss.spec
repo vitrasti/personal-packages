@@ -5,7 +5,7 @@
 %global __strip /bin/true
 
 Name:           rtk-oss
-Version:        1.3.0
+Version:        1.4.0
 Release:        1%{?dist}
 Summary:        Apache-2.0-only edition of rtk, a CLI proxy that reduces LLM token consumption
 
@@ -58,6 +58,9 @@ install -Dpm0755 rtk %{buildroot}%{_bindir}/rtk
 %{_bindir}/rtk
 
 %changelog
+* Wed Dec 16 2026 vitrasti <vitrasti@protonmail.com> - 1.4.0-1
+- Update to 1.4.0
+
 * Thu Dec 03 2026 vitrasti <vitrasti@protonmail.com> - 1.3.0-1
 - Update to 1.3.0
 - Add Terraform, Nix, Ansible, and OpenTofu filters

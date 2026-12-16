@@ -3,7 +3,7 @@
 %global             debug_package %{nil}
 
 Name:               zen-browser
-Version:            1.25.1b
+Version:            1.26b
 Release:            1%{?dist}
 Summary:            Zen Browser
 
@@ -68,6 +68,9 @@ gtk-update-icon-cache -f -t %{_datadir}/icons/hicolor
 %{instdir}/
 
 %changelog
+
+* Wed Dec 16 2026 vitrasti <vitrasti@protonmail.com> - 1.26b-1
+- Update to 1.26b (Firefox 162.0, MFSA 2026-136)
 
 * Sun Dec 06 2026 vitrasti <vitrasti@protonmail.com> - 1.25.1b-1
 - Update to 1.25.1b (Firefox 161.0.1)
