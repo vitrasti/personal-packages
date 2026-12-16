@@ -2,7 +2,7 @@
 
 Name:           lazygit
 Version:        0.68.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Simple, pragmatic TUI (Terminal UI) frontend for GIT
 
 License:        MIT
@@ -42,7 +42,10 @@ for you.
 
 %build
 # Fetch modules from the Go proxy; upstream does not ship a vendor/ directory.
+# Override Fedora's default GOTOOLCHAIN=local so older chroots (e.g. f44 with
+# Go 1.26) can fetch the Go >= 1.27 toolchain required by go.mod.
 export GOPROXY=https://proxy.golang.org
+export GOTOOLCHAIN=auto
 export GOFLAGS=-mod=mod
 export CGO_ENABLED=0
 
@@ -75,6 +78,9 @@ install -Dpm 0644 %{name}.1 %{buildroot}%{_mandir}/man1/%{name}.1
 %endif
 
 %changelog
+* Wed Dec 16 2026 vitrasti <vitrasti@protonmail.com> - 0.68.0-2
+- Set GOTOOLCHAIN=auto in %build so Fedora 44 (Go 1.26) can build go >= 1.27.0
+
 * Wed Dec 16 2026 vitrasti <vitrasti@protonmail.com> - 0.68.0-1
 - Update to 0.68.0
 
