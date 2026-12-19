@@ -22,7 +22,7 @@
 %undefine _package_note_file
 
 Name:           atuin
-Version:        18.28.0
+Version:        18.29.0
 Release:        1%{?dist}
 Summary:        Magical shell history
 
@@ -144,6 +144,10 @@ target/release/%{name} --version
 %config(noreplace) %{_sysconfdir}/profile.d/atuin.sh
 
 %changelog
+
+* Sat Dec 19 2026 vitrasti <vitrasti@protonmail.com> - 18.29.0-1
+- Update to 18.29.0
+- atuin threads setup, native interrupt engine, smolqlite message compression
 
 * Wed Dec 16 2026 vitrasti <vitrasti@protonmail.com> - 18.28.0-1
 - Update to 18.28.0

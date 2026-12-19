@@ -11,7 +11,7 @@
 %global __brp_mangle_shebangs_exclude_from ^%{appdir}/hf[.]py$
 
 Name:           huggingface-cli
-Version:        2.7.0
+Version:        2.8.0
 Release:        1%{?dist}
 Summary:        Hugging Face Hub CLI with private Python dependencies
 # First-party license and bundled Python dependencies. Native hf-xet ships an SBOM.
@@ -126,6 +126,10 @@ install -Dpm0644 hf.fish %{buildroot}%{_datadir}/fish/vendor_completions.d/hf.fi
 %{_datadir}/fish/vendor_completions.d/hf.fish
 
 %changelog
+
+* Sat Dec 19 2026 vitrasti <vitrasti@protonmail.com> - 2.8.0-1
+- Update to huggingface_hub 2.8.0
+- Downloads resume after a dropped connection and fall back to the cache
 
 * Wed Dec 16 2026 vitrasti <vitrasti@protonmail.com> - 2.7.0-1
 - Update to huggingface_hub 2.7.0

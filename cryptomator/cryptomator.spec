@@ -1,15 +1,15 @@
 %global debug_package %{nil}
 
 # Keep these in sync with upstream packaging
-# NOTE: cryptomator's pom.xml sets <project.jdk.version>26</project.jdk.version>
-# and compiles with <release>26</release>, so the bundled build JDK must be >= 26.
-%global jdkver 26.0.2+10
-%global jdkver_url 26.0.2_10
-%global jdkmaj 26
-%global jfxver 25.0.3
+# NOTE: cryptomator's pom.xml sets <project.jdk.version>27</project.jdk.version>
+# and compiles with <release>27</release>, so the bundled build JDK must be >= 27.
+%global jdkver 27.0.1.1+4
+%global jdkver_url 27.0.1.1_4
+%global jdkmaj 27
+%global jfxver 25.0.5
 
 Name:           cryptomator
-Version:        1.19.7
+Version:        1.20.0
 Release:        1%{?dist}
 Summary:        Multiplatform transparent client-side encryption for cloud storage
 
@@ -177,6 +177,12 @@ update-mime-database %{_datadir}/mime &>/dev/null || :
 %{_datadir}/licenses/%{name}/
 
 %changelog
+* Sat Dec 19 2026 vitrasti <vitrasti@protonmail.com> - 1.20.0-1
+- Update to 1.20.0
+- Security: recovery keys and unexpected Hub keys no longer written to logs;
+  Hub unlock rejects non-http(s) vault config URLs
+- Bundle Temurin JDK 27.0.1.1 and OpenJFX 25.0.5 to match upstream
+
 * Wed Nov 18 2026 vitrasti <vitrasti@protonmail.com> - 1.19.7-1
 - Update to 1.19.7
 - Disable JVM Base64 intrinsics, removing the CVE-2026-114938 (Java4Shell) attack surface

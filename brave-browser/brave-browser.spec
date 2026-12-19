@@ -17,7 +17,7 @@
 %global __requires_exclude_from ^%{instdir}/.*$
 
 Name:           brave-browser
-Version:        1.101.63
+Version:        1.101.67
 Release:        1%{?dist}
 Summary:        Web browser that blocks ads and trackers by default
 
@@ -152,6 +152,12 @@ update-desktop-database -q %{_datadir}/applications &>/dev/null || :
 %{_mandir}/man1/brave-browser-stable.1*
 
 %changelog
+* Sat Dec 19 2026 vitrasti <vitrasti@protonmail.com> - 1.101.67-1
+- Update to 1.101.67
+- Upgrade Chromium to 159.0.8154.113
+- Security: wallet panels show the full site origin; third-party iframes
+  can no longer persist Device Bound Session Credentials across sites
+
 * Wed Dec 10 2026 vitrasti <vitrasti@protonmail.com> - 1.101.63-1
 - Update to 1.101.63
 - Upgrade Chromium to 159.0.8154.59

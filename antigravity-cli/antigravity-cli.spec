@@ -5,7 +5,7 @@
 %global _build_id_links none
 
 Name:           antigravity-cli
-Version:        1.5.32
+Version:        1.6.1
 Release:        1%{?dist}
 Summary:        Command-line interface for Google Antigravity
 
@@ -76,6 +76,11 @@ test "$(readlink %{buildroot}%{_bindir}/antigravity-cli)" = agy
 %{_libexecdir}/antigravity-cli/agy
 
 %changelog
+
+* Sat Dec 19 2026 vitrasti <vitrasti@protonmail.com> - 1.6.1-1
+- Update to 1.6.1
+- Agent View, shared local CLI server, and --hub Web UI
+- Agent Plugins 1.1.0 hooks; tighter MCP and OAuth checks
 
 * Wed Dec 16 2026 vitrasti <vitrasti@protonmail.com> - 1.5.32-1
 - Update to 1.5.32

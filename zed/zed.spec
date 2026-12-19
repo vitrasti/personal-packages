@@ -7,7 +7,7 @@
 %global rustflags_debuginfo 0
 
 Name:           zed
-Version:        1.32.0
+Version:        1.33.0
 Release:        1%{?dist}
 Summary:        High-performance, multiplayer code editor
 
@@ -105,6 +105,11 @@ install -Dm644 %{appid}.metainfo.xml %{buildroot}%{_metainfodir}/%{appid}.metain
 %{_metainfodir}/%{appid}.metainfo.xml
 
 %changelog
+* Sat Dec 19 2026 vitrasti <vitrasti@protonmail.com> - 1.33.0-1
+- Update to 1.33.0
+- Wayland IME segment highlight; SSH remotes that report exit status 0 on failure
+- Performance and memory-leak fixes in the editor, terminal, and Git panel
+
 * Wed Dec 10 2026 vitrasti <vitrasti@protonmail.com> - 1.32.0-1
 - Update to 1.32.0
 - Compare new themes against the current one in the theme picker

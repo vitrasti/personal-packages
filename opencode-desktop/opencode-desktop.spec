@@ -11,7 +11,7 @@
 %global instdir %{_prefix}/lib/%{name}
 
 Name:           opencode-desktop
-Version:        2.5.1
+Version:        2.6.4
 Release:        1%{?dist}
 Summary:        OpenCode desktop client for the terminal AI coding agent
 
@@ -107,6 +107,11 @@ test "$(sha256sum < payload/opt/OpenCode/resources/app.asar)" = \
 %{_metainfodir}/ai.opencode.desktop.metainfo.xml
 
 %changelog
+
+* Sat Dec 19 2026 vitrasti <vitrasti@protonmail.com> - 2.6.4-1
+- Update to 2.6.4
+- Automations workbench, two-level subagents, tab tear-out
+- Breaking: legacy sidebar and Inbox removed; web links open in the OS browser
 
 * Wed Dec 10 2026 vitrasti <vitrasti@protonmail.com> - 2.5.1-1
 - Update to 2.5.1

@@ -5,7 +5,7 @@
 %global __strip /bin/true
 
 Name:           opencode
-Version:        2.5.1
+Version:        2.6.4
 Release:        1%{?dist}
 Summary:        The open source AI coding agent built for the terminal
 
@@ -74,6 +74,11 @@ chmod 0644 \
 %{_datadir}/zsh/site-functions/_opencode
 
 %changelog
+
+* Sat Dec 19 2026 vitrasti <vitrasti@protonmail.com> - 2.6.4-1
+- Update to 2.6.4
+- Automations workbench, two-level subagents, tab tear-out
+- Breaking: legacy sidebar and Inbox removed; web links open in the OS browser
 
 * Wed Dec 10 2026 vitrasti <vitrasti@protonmail.com> - 2.5.1-1
 - Update to 2.5.1
