@@ -2,7 +2,7 @@
 %undefine _package_note_file
 
 Name:           mise
-Version:        2026.12.13
+Version:        2026.12.14
 Release:        1%{?dist}
 Summary:        Dev tools, env vars, and tasks in one CLI
 
@@ -78,6 +78,15 @@ TOML
 %{_prefix}/lib/mise/mise-self-update-instructions.toml
 
 %changelog
+
+* Mon Dec 21 2026 vitrasti <vitrasti@protonmail.com> - 2026.12.14-1
+- Update to 2026.12.14
+- Per-host http.credentials for private mirrors and PyPI indexes (command
+  or git credential helper; login passed to uv, never written to disk)
+- -g shorthand for --global on upgrade, outdated and run; upgrade_prs
+  grouping improvements
+- Bug fixes: credential-helper deadlock, unreadable files from HFS+ DMGs,
+  pruning after mise upgrade
 
 * Sat Dec 19 2026 vitrasti <vitrasti@protonmail.com> - 2026.12.13-1
 - Update to 2026.12.13

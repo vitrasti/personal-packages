@@ -2,7 +2,7 @@
 %undefine _package_note_file
 
 Name: starship
-Version: 1.28.0
+Version: 1.28.1
 Release: 1%{?dist}
 Summary: Minimal, blazing-fast, and infinitely customizable prompt for any shell!
 
@@ -45,6 +45,13 @@ rm -f %{buildroot}%{_prefix}/.crates.toml \
 %{_bindir}/%{name}
 
 %changelog
+* Mon Dec 21 2026 vitrasti <vitrasti@protonmail.com> - 1.28.1-1
+- Update to 1.28.1
+- SECURITY: fixes for GHSA-m9f3-8c77-j6v5 and GHSA-2jjw-h2m9-gg6v;
+  isolate erlang/elixir probes, harden nimble parsing
+- Replace yaml-rust2 with serde-saphyr; status and hostname conditional
+  groups treat $symbol/$ssh_symbol as content
+
 * Wed Dec 09 2026 vitrasti <vitrasti@protonmail.com> - 1.28.0
 - Update to 1.28.0
 - SECURITY: fixes for GHSA-pm3v-fg6w-qmc6, GHSA-r2hw-7cvg-2mf3 and
