@@ -1,25 +1,23 @@
 # Binary repackage of upstream's prebuilt Linux desktop RPM. Upstream
-# names its RPM "opencode"; rename to opencode-desktop so the TUI
-# package and the desktop package can coexist. COPR has network access,
-# so the Source URL is fetched at build time. Prebuilt Electron binary
-# — do not strip or generate debuginfo.
+# names its RPM "opencode" and its binary /usr/bin/opencode; rename to
+# opencode-desktop so the TUI package and the desktop package can
+# coexist. COPR has network access, so the Source URL is fetched at
+# build time. Prebuilt native binary — do not strip, generate
+# debuginfo, or emit build-id links (the bundled opencode-cli shares a
+# build-id with the standalone opencode package).
 %global debug_package %{nil}
 %global __strip /bin/true
-# /usr/lib, not /opt: /opt is a symlink on bootc/rpm-ostree and RPM
-# cannot unpack a package into it. %{_prefix}/lib stays /usr/lib on
-# x86_64 (not %{_libdir}, which is /usr/lib64).
-%global instdir %{_prefix}/lib/%{name}
+%global _build_id_links none
 
 Name:           opencode-desktop
-Version:        2.6.4
+Version:        2.6.6
 Release:        1%{?dist}
 Summary:        OpenCode desktop client for the terminal AI coding agent
 
 License:        MIT
 URL:            https://opencode.ai
 
-# Upstream ships a desktop RPM for x86_64 only (arm64 is .deb/AppImage);
-# revisit if upstream adds an aarch64 RPM.
+# COPR builds x86_64 chroots; upstream also publishes an aarch64 RPM.
 Source0:        https://opencode.ai/files/bin/%{version}/opencode-desktop-linux-x86_64.rpm#/%{name}-%{version}-linux-x86_64.rpm
 # Local file in this package directory (must be committed next to the spec).
 Source1:        LICENSE
@@ -27,27 +25,24 @@ Source1:        LICENSE
 ExclusiveArch:  x86_64
 
 # The app shells out to xdg-open; remaining shared-library deps are
-# auto-detected from the Electron payload.
+# auto-detected from the payload.
 Requires:       xdg-utils
 
 BuildRequires:  bash
 BuildRequires:  cpio
 
 %description
-OpenCode desktop is an Electron desktop client for the OpenCode open
-source AI coding agent. It bundles its own CLI and stages it per user
-under ~/.config/ai.opencode.desktop at first launch, so the terminal
-`opencode` package is not required.
+OpenCode desktop is a native desktop client for the OpenCode open
+source AI coding agent. It bundles its own CLI under
+/usr/share/opencode/opencode-cli, so the terminal `opencode` package
+is not required.
 
 This package repackages upstream's official prebuilt Linux x86_64 RPM
-under the name opencode-desktop. The app is relocated from upstream's
-/opt/OpenCode to /usr/lib/opencode-desktop so it unpacks on
-bootc/rpm-ostree, where /opt is a symlink. Updates are owned by the
-package manager: upstream marks the payload with
-resources/package-type=rpm, which disables in-app self-update. No
-scriptlets, no runtime writes outside $HOME, and a setuid
-chrome-sandbox helper for systems with restricted unprivileged user
-namespaces.
+under the name opencode-desktop. Upstream's /usr/bin/opencode binary
+is installed as /usr/bin/opencode-desktop so it coexists with the
+terminal `opencode` package, and upstream's /opt/OpenCode
+compatibility symlink is omitted so it unpacks cleanly on
+bootc/rpm-ostree, where /opt is a symlink.
 
 %prep
 %setup -q -c -n %{name}-%{version} -T
@@ -55,58 +50,63 @@ namespaces.
 mkdir payload
 (cd payload && rpm2cpio %{SOURCE0} | cpio -idm --quiet)
 cp -a %{SOURCE1} .
+cp -a payload/usr/share/doc/opencode/THIRD_PARTY_NOTICES.md .
 
 %build
-# Prebuilt Electron app — nothing to compile.
+# Prebuilt native app — nothing to compile.
 
 %install
-install -dm0755 %{buildroot}%{instdir} %{buildroot}/usr
-# Relocate off /opt. Copy contents so the pre-created instdir is not nested.
-cp -a payload/opt/OpenCode/. %{buildroot}%{instdir}/
-cp -a payload/usr/. %{buildroot}/usr/
-# Chromium requires a root-owned setuid helper when unprivileged user
-# namespaces are restricted (Fedora 43+, Fedora CoreOS).
-chmod 4755 %{buildroot}%{instdir}/chrome-sandbox
-# Desktop entries and the inert AppArmor profile hardcode the upstream
-# path. The binary, bundled CLI, and app.asar do not — app.asar embeds
-# one unused desktop file, and rewriting that string would corrupt asar
-# offsets. Leave the archive byte-identical.
-sed -i "s|/opt/OpenCode|%{instdir}|g" \
+# Rename desktop binary so it does not conflict with the opencode CLI package.
+install -Dpm0755 payload/usr/bin/opencode %{buildroot}%{_bindir}/opencode-desktop
+
+# Bundled CLI, version marker, and AppArmor profile stay at upstream's path
+# (relative ../share/opencode/opencode-cli from /usr/bin still resolves).
+install -dm0755 %{buildroot}%{_datadir}/opencode
+cp -a payload/usr/share/opencode/. %{buildroot}%{_datadir}/opencode/
+
+# Desktop entries: point Exec at the renamed binary.
+install -dm0755 %{buildroot}%{_datadir}/applications
+cp -a payload/usr/share/applications/. %{buildroot}%{_datadir}/applications/
+sed -i "s|^Exec=/usr/bin/opencode\b|Exec=%{_bindir}/opencode-desktop|" \
     %{buildroot}%{_datadir}/applications/ai.opencode.desktop.desktop \
-    %{buildroot}%{_datadir}/applications/opencode-desktop.desktop \
-    %{buildroot}%{instdir}/resources/apparmor-profile
+    %{buildroot}%{_datadir}/applications/opencode-desktop.desktop
+
+# Hicolor icons.
+install -dm0755 %{buildroot}%{_datadir}/icons
+cp -a payload/usr/share/icons/. %{buildroot}%{_datadir}/icons/
 
 %check
-test -x %{buildroot}%{instdir}/ai.opencode
+test -x %{buildroot}%{_bindir}/opencode-desktop
 # Nothing may land under /opt: that path cannot be unpacked on bootc.
 test ! -e %{buildroot}/opt
+# Must not conflict with the standalone opencode CLI package.
+test ! -e %{buildroot}%{_bindir}/opencode
+test ! -e %{buildroot}%{_prefix}/lib/.build-id
 # The bundled CLI is version-pinned to the app and must run.
-grep -Fxq "%{version}" %{buildroot}%{instdir}/resources/opencode-cli.version
-%{buildroot}%{instdir}/resources/opencode-cli --version | grep -Fqe "%{version}"
-# Self-update must stay disabled for package-manager-managed installs.
-grep -Fxq "rpm" %{buildroot}%{instdir}/resources/package-type
-# Sandbox helper must keep the setuid bit.
-test "$(stat -c %a %{buildroot}%{instdir}/chrome-sandbox)" = "4755"
-# Installed desktop entries must point at the relocated binary.
-grep -Fq "Exec=%{instdir}/ai.opencode %%U" %{buildroot}%{_datadir}/applications/ai.opencode.desktop.desktop
-grep -Fq "Exec=%{instdir}/ai.opencode %%U" %{buildroot}%{_datadir}/applications/opencode-desktop.desktop
-# Bundled AppArmor profile must reference the relocated path.
-grep -Fq 'profile "ai.opencode" "%{instdir}/ai.opencode"' %{buildroot}%{instdir}/resources/apparmor-profile
-# asar must stay byte-identical; it is not a safe place to rewrite paths.
-test "$(sha256sum < payload/opt/OpenCode/resources/app.asar)" = \
-      "$(sha256sum < %{buildroot}%{instdir}/resources/app.asar)"
+grep -Fxq "%{version}" %{buildroot}%{_datadir}/opencode/opencode-cli.version
+%{buildroot}%{_datadir}/opencode/opencode-cli --version | grep -Fqe "%{version}"
+# Installed desktop entries must point at the renamed binary.
+grep -Fq "Exec=%{_bindir}/opencode-desktop %%u" %{buildroot}%{_datadir}/applications/ai.opencode.desktop.desktop
+grep -Fq "Exec=%{_bindir}/opencode-desktop %%u" %{buildroot}%{_datadir}/applications/opencode-desktop.desktop
 
 %files
 %license LICENSE
-%{instdir}/
+%doc THIRD_PARTY_NOTICES.md
+%{_bindir}/opencode-desktop
+%{_datadir}/opencode/
 %{_datadir}/applications/ai.opencode.desktop.desktop
 %{_datadir}/applications/opencode-desktop.desktop
-%{_datadir}/icons/hicolor/32x32/apps/ai.opencode.png
-%{_datadir}/icons/hicolor/64x64/apps/ai.opencode.png
-%{_datadir}/icons/hicolor/128x128/apps/ai.opencode.png
-%{_metainfodir}/ai.opencode.desktop.metainfo.xml
+%{_datadir}/icons/hicolor/*/apps/opencode.png
 
 %changelog
+
+* Mon Dec 21 2026 vitrasti <vitrasti@protonmail.com> - 2.6.6-1
+- Update to 2.6.6
+- Adapt spec to upstream's native desktop client RPM layout (replaces Electron
+  /opt/OpenCode and chrome-sandbox; installs binary as /usr/bin/opencode-desktop
+  with bundled CLI under /usr/share/opencode)
+- Disable build-id links to avoid collision with the opencode CLI package
+- GUI plugins on Web and remote servers, refined sidebar, infinite Media scroll
 
 * Sat Dec 19 2026 vitrasti <vitrasti@protonmail.com> - 2.6.4-1
 - Update to 2.6.4

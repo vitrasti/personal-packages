@@ -5,7 +5,7 @@
 %global __strip /bin/true
 
 Name:           opencode
-Version:        2.6.4
+Version:        2.6.6
 Release:        1%{?dist}
 Summary:        The open source AI coding agent built for the terminal
 
@@ -74,6 +74,11 @@ chmod 0644 \
 %{_datadir}/zsh/site-functions/_opencode
 
 %changelog
+
+* Mon Dec 21 2026 vitrasti <vitrasti@protonmail.com> - 2.6.6-1
+- Update to 2.6.6
+- GUI plugins on Web and remote servers, configurable prompt shortcuts
+- Gemini Helium as default Google AI plan model, stateless Code Mode llm() calls
 
 * Sat Dec 19 2026 vitrasti <vitrasti@protonmail.com> - 2.6.4-1
 - Update to 2.6.4
