@@ -10,7 +10,7 @@
 
 Name:           cryptomator
 Version:        1.20.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Multiplatform transparent client-side encryption for cloud storage
 
 # Install under /usr/lib (not /opt) so the package layers cleanly on
@@ -96,7 +96,6 @@ cd target
 "$JAVA_HOME/bin/jpackage" \
   --type app-image \
   --runtime-image runtime \
-  --input libs \
   --module-path mods \
   --module org.cryptomator.desktop/org.cryptomator.launcher.Cryptomator \
   --dest . \
@@ -177,6 +176,10 @@ update-mime-database %{_datadir}/mime &>/dev/null || :
 %{_datadir}/licenses/%{name}/
 
 %changelog
+* Mon Dec 21 2026 vitrasti <vitrasti@protonmail.com> - 1.20.0-2
+- Drop --input libs from jpackage: upstream 1.20.0 removed the
+  copy-libs execution, all runtime dependencies now go to target/mods
+
 * Sat Dec 19 2026 vitrasti <vitrasti@protonmail.com> - 1.20.0-1
 - Update to 1.20.0
 - Security: recovery keys and unexpected Hub keys no longer written to logs;
