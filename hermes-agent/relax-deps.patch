@@ -1,11 +1,11 @@
---- a/pyproject.toml	2026-12-10 01:21:00 +0100
-+++ b/pyproject.toml	2026-12-10 01:21:00 +0100
+--- a/pyproject.toml
++++ b/pyproject.toml
 @@ -37,8 +37,8 @@
    # extra and gets prepared through PM when the
    # user picks that backend. Smaller `dependencies` = smaller blast
    # radius for the next supply-chain attack.
 -  "openai==2.54.0; python_version >= '3.14'",
--  "certifi==2026.10.19; python_version >= '3.14'",
+-  "certifi==2026.11.20; python_version >= '3.14'",
 +  "openai",
 +  "certifi",
    # TLS trust comes from the OS certificate store (agent/ssl_verify.py), so
@@ -46,12 +46,12 @@
    # arrangement dated to the package's uv exclude-newer quarantine, which
    # has long expired). PM's doc-extract extra repairs lean/broken installs
    # from this same dependency declaration.
--  "firecrawl-anydoc==0.2.4; python_version >= '3.14'",
+-  "firecrawl-anydoc==0.2.5; python_version >= '3.14'",
    # Bumped from 2.12.5 to 2.13.4 to pull in pydantic-core 2.46.4.
    # pydantic-core 2.41.5 (pulled by 2.12.5) segfaults when the OpenAI SDK's
    # Responses API resource is exercised from a non-main thread, which is the
    # codex_responses dispatch in agent/chat_completion_helpers.py:_call.
--  "pydantic==2.14.1; python_version >= '3.14'",
+-  "pydantic==2.14.4; python_version >= '3.14'",
 +  "pydantic",
    # Interactive CLI (prompt_toolkit is used directly by cli.py)
 -  "prompt_toolkit==3.0.53; python_version >= '3.14'",
@@ -63,11 +63,11 @@
    # official Snowball project package, pure Python, zero transitive deps.
    # Applied at index AND query time so morphological variants match
    # ("issues" finds create_issue).
--  "snowballstemmer==3.1.1; python_version >= '3.14'",
+-  "snowballstemmer==3.2.1; python_version >= '3.14'",
 +  "snowballstemmer",
    # Requirement and version checks must work in lean installs without
    # relying on another package to bring packaging in transitively.
--  "packaging==26.3; python_version >= '3.14'",
+-  "packaging==26.4; python_version >= '3.14'",
 +  "packaging",
    # Hardened XML parsing for untrusted input (read_file's DOCX/XLSX parts, Task Scheduler
    # XML): blocks entity expansion and external references. Pure Python, zero deps.
@@ -80,7 +80,7 @@
    # (~108KB, no compiled extensions, no platform constraints), so unlike the
    # matrix extra's `mautrix`/`python-olm` it's safe to ship everywhere — keeps
    # it out of the lazy-install path that exists only for the heavy matrix deps.
--  "Markdown==3.11.2; python_version >= '3.14'",
+-  "Markdown==3.11.4; python_version >= '3.14'",
 +  "Markdown",
    # Skills Hub (GitHub App JWT auth — optional, only needed for bot identity)
 -  "PyJWT[crypto]==2.15.1; python_version >= '3.14'",  # PYSEC-2026-175/177/178/179 + GHSA-ffc3-869f-jxw9, GHSA-42vr-xj54-vc7v (fixed in 2.14.0/2.15.0)
@@ -95,7 +95,7 @@
    # PyJWT[crypto] pulls cryptography in transitively. Pin it here as well, so
    # that the WeCom and Weixin crypto paths cannot fall below the patched
    # version. 50.0.0 is the floor: it fixes CVE-2026-69247, a Bleichenbacher
-@@ -117,13 +116,13 @@
+@@ -117,69 +116,68 @@
    # A pin here is not sufficient on its own. alibabacloud-tea-openapi caps
    # cryptography<49, so [tool.uv] also holds an override. Read that comment
    # before you move this version.
@@ -112,7 +112,12 @@
    # Windows has no IANA tzdata shipped with the OS, so Python's ``zoneinfo``
    # (PEP 615) raises ``ZoneInfoNotFoundError`` for every non-UTC timezone
    # out of the box.  ``tzdata`` ships the Olson database as a data package
-@@ -135,36 +134,35 @@
+   # Python resolves automatically.  No-op on Linux/macOS (which have
+   # /usr/share/zoneinfo).  Credits: PR #13182 (@sprmn24).
+-  "tzdata==2026.6; sys_platform == 'win32' and python_version >= '3.14'",
++  "tzdata; sys_platform == 'win32'",
+   # Cross-platform process / PID management.  `psutil` is the canonical
+   # answer for "is this PID alive" and process-tree walking across Linux,
    # macOS and Windows.  It replaces POSIX-only idioms like `os.kill(pid, 0)`
    # (which is a silent killer on Windows — see CONTRIBUTING.md) and
    # `os.killpg` (which doesn't exist on Windows).
@@ -131,7 +136,7 @@
    # wrapper over it). Pure Python, and its pins match Pillow/websockets above,
    # so it rides in the main venv and every install, Desktop bundle included,
    # ships it without a separate tool environment.
--  "browser-harness==0.1.13; python_version >= '3.14'",
+-  "browser-harness==0.1.16; python_version >= '3.14'",
    # .gitignore-aware file matching for desktop build stamp.
 -  "pathspec==1.1.1; python_version >= '3.14'",
 -  "fastapi>=0.104.0,<1; python_version >= '3.14'",
@@ -159,6 +164,27 @@
    # Python 3.14 requires pywinpty 3.x. 3.1.2 (winpty-rs 1.0.8) no longer hands
    # the kernel freed memory for a pending ConPTY write or cancels I/O on a reused
    # handle after close; on 3.1.0 a new terminal could open with its output dead.
+-  "pywinpty>=3.1.2,<4; sys_platform == 'win32' and python_version >= '3.14'",
++  "pywinpty; sys_platform == 'win32'",
+   # Desktop SSH's Windows remote runtime (hermes_cli/windows_ssh_runtime.py)
+   # imports win32security/win32file/etc. directly — declare pywin32 rather than
+   # relying on the concurrent-log-handler → portalocker transitive chain.
+-  "pywin32>=306,<312; sys_platform == 'win32' and python_version >= '3.14'",
++  "pywin32; sys_platform == 'win32'",
+   # App Installer checks use Package from ApplicationModel. Foundation
+   # supplies the URI and async result types projected when the checker runs.
+-  "winrt-windows-applicationmodel>=3.2.1,<4; sys_platform == 'win32' and python_version >= '3.14'",
+-  "winrt-windows-foundation>=3.2.1,<4; sys_platform == 'win32' and python_version >= '3.14'",
++  "winrt-windows-applicationmodel; sys_platform == 'win32'",
++  "winrt-windows-foundation; sys_platform == 'win32'",
+   # Store update queries and request results project collection interfaces.
+-  "winrt-windows-foundation-collections>=3.2.1,<4; sys_platform == 'win32' and python_version >= '3.14'",
+-  "winrt-windows-services-store>=3.2.1,<4; sys_platform == 'win32' and python_version >= '3.14'",
++  "winrt-windows-foundation-collections; sys_platform == 'win32'",
++  "winrt-windows-services-store; sys_platform == 'win32'",
+   # Image resize recovery for the vision tools. Pillow shrinks oversized images
+   # (>5 MB or >8000px) at embed time; without it the byte AND pixel-dimension
+   # shrink paths no-op, so an oversized image bakes into immutable history and
 @@ -187,7 +185,7 @@
    # libs required for the codecs we use, so it's safe to ship in the base
    # install rather than gating it behind an extra + a mid-session lazy install
@@ -182,12 +208,21 @@
    # Windows log rotation. Stdlib ``RotatingFileHandler.doRollover()`` uses
    # ``os.rename()`` which fails with ``PermissionError [WinError 32]`` on
    # Windows whenever any other process holds an append-mode handle on
+@@ -215,7 +211,7 @@
+   # already works there and managed-mode perms depend on its exact lifecycle.
+   # Hence the ``sys_platform == 'win32'`` marker: the dep (and its portalocker
+   # / pywin32 tree) ships only where it's actually used.
+-  "concurrent-log-handler==0.9.31; sys_platform == 'win32' and python_version >= '3.14'",
++  "concurrent-log-handler; sys_platform == 'win32'",
+   # First-party lifecycle and shared-metrics runtime. Relay 1.0 is the supported
+   # native runtime and provider-codec baseline. Managed calls pass request and
+   # response data through this native module in-process; shared metrics installs
 @@ -230,7 +226,7 @@
    # 738 CPython reports sys_platform == 'android' and never matched.) Pre-GKI
    # devices can still slip through; they get the same resolution failure as
    # before, worked around by installing with `--no-deps` or an older release.
--  "nemo-relay>=0.11,<0.12; ((sys_platform == 'darwin' and platform_machine == 'arm64') or (sys_platform == 'linux' and platform_machine == 'x86_64' and 'android' not in platform_release) or (sys_platform == 'linux' and platform_machine == 'aarch64' and 'android' not in platform_release) or (sys_platform == 'win32' and platform_machine == 'AMD64') or (sys_platform == 'win32' and platform_machine == 'ARM64')) and python_version >= '3.14'",]
-+  ]
+-  "nemo-relay>=1.0,<2; ((sys_platform == 'darwin' and platform_machine == 'arm64') or (sys_platform == 'linux' and platform_machine == 'x86_64' and 'android' not in platform_release) or (sys_platform == 'linux' and platform_machine == 'aarch64' and 'android' not in platform_release) or (sys_platform == 'win32' and platform_machine == 'AMD64') or (sys_platform == 'win32' and platform_machine == 'ARM64')) and python_version >= '3.14'",]
++]
  
  [project.optional-dependencies]
  # High-performance event loop — uvloop replaces the stdlib asyncio loop with
@@ -199,34 +234,30 @@
 -  "uvicorn==0.54.0",
 +  "fastapi",
 +  "uvicorn",
-   "starlette==1.9.0",
--  "python-multipart==0.0.32",
+   "starlette==1.10.0",
+-  "python-multipart==0.0.34",
 +  "python-multipart",
  ]
  all = [
    # Policy (2026-05-12): `[all]` includes only extras that genuinely
-@@ -603,7 +599,7 @@
+@@ -604,7 +600,7 @@
  # PEP 517 isolated builds. Without wheel in
  # requires, the isolation sandbox only gets setuptools and the build
  # fails with ModuleNotFoundError: wheel.cli (#96488).
--requires = ["setuptools==84.1.0", "wheel==0.48.0"]
+-requires = ["setuptools==84.2.1", "wheel==0.48.0"]
 +requires = ["setuptools", "wheel"]
  build-backend = "setuptools.build_meta"
  
  [project.scripts]
-@@ -685,7 +681,7 @@
+@@ -686,11 +682,11 @@
    # Keep this exact version equal to the direct dependency. uv overrides
    # replace that requirement too, not only the vendor's upper bound.
    # Remove this line when alibabacloud-tea-openapi lifts the cap.
 -  "cryptography==50.0.2",
 +  "cryptography",
-   # browser-harness 0.1.13 (core dependency, latest release) pins
-   # pillow==12.3.0 exactly, which holds Pillow below 13.0.0, the first
-   # release fixing GHSA-8g5g-8vmr-9782, GHSA-w889-685w-c8fh and the rest of
-@@ -697,7 +693,7 @@
-   # because uv.lock records this override (pm/pip_check.py).
-   # Remove this line when browser-harness allows Pillow 13. Plugin workspaces
-   # inherit [tool.uv], so a plugin requiring pillow<13 also gets 13.0.0.
+   # browser-harness now agrees with the direct Pillow pin. Keep the override
+   # for plugin workspaces that inherit [tool.uv] but still require pillow<13.
+   # Match the direct pin: uv overrides replace that requirement too.
 -  "Pillow==13.0.0",
 +  "Pillow",
    # misaki[en] (pulled by [kittentts]) lists spacy-curated-transformers.

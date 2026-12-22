@@ -1,5 +1,5 @@
 Name:           gallery-dl
-Version:        1.32.22
+Version:        1.32.23
 Release:        1%{?dist}
 License:        GPL-2.0-or-later
 Summary:        Command-line program to download image galleries and collections
@@ -81,6 +81,11 @@ fish command line completion support for %{name}.
 
 
 %changelog
+
+* Tue Dec 22 2026 vitrasti <vitrasti@protonmail.com> - 1.32.23-1
+- Update to 1.32.23
+- New extractors: asurascans, eshuushuu, hentaidad, thehentai, xenforo xamvn.help
+- Fixes for arena, civitai, flickr, instagram, and IMHentai
 
 * Sun Dec 06 2026 vitrasti <vitrasti@protonmail.com> - 1.32.22-1
 - Update to 1.32.22 (upstream development moved to Codeberg)

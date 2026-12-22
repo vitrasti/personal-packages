@@ -2,7 +2,7 @@
 %undefine _package_note_file
 
 Name:           mise
-Version:        2026.12.14
+Version:        2026.12.15
 Release:        1%{?dist}
 Summary:        Dev tools, env vars, and tasks in one CLI
 
@@ -78,6 +78,13 @@ TOML
 %{_prefix}/lib/mise/mise-self-update-instructions.toml
 
 %changelog
+
+* Tue Dec 22 2026 vitrasti <vitrasti@protonmail.com> - 2026.12.15-1
+- Update to 2026.12.15
+- Experimental native Nix backend and mise nix, with no system Nix install
+- Bootstrap can hand a root-only host to its maintenance user, set host
+  settings, and remove apt packages
+- Upgrade pull requests can auto-merge and keep CI fixup commits
 
 * Mon Dec 21 2026 vitrasti <vitrasti@protonmail.com> - 2026.12.14-1
 - Update to 2026.12.14

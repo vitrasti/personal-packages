@@ -5,7 +5,7 @@
 %global __strip /bin/true
 
 Name:           opencode
-Version:        2.6.6
+Version:        2.6.7
 Release:        1%{?dist}
 Summary:        The open source AI coding agent built for the terminal
 
@@ -74,6 +74,13 @@ chmod 0644 \
 %{_datadir}/zsh/site-functions/_opencode
 
 %changelog
+
+* Tue Dec 22 2026 vitrasti <vitrasti@protonmail.com> - 2.6.7-1
+- Update to 2.6.7
+- Persistent mode on more Responses API models
+- Export sessions as Markdown or JSON
+- OpenID Connect sign-in status leaves experimental
+- Removed env_secrets, idle_compaction, and wait experiments
 
 * Mon Dec 21 2026 vitrasti <vitrasti@protonmail.com> - 2.6.6-1
 - Update to 2.6.6

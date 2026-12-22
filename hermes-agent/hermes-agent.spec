@@ -2,7 +2,7 @@
 # Upstream GitHub tag is v plus the package version.
 
 Name:           hermes-agent
-Version:        1.0.7
+Version:        1.0.8
 Release:        1%{?dist}
 Summary:        The self-improving AI agent — creates skills from experience, improves them during use, and runs anywhere
 
@@ -214,6 +214,13 @@ export HERMES_OPTIONAL_SKILLS=%{buildroot}%{_datadir}/hermes-agent/optional-skil
 %{_libexecdir}/hermes-agent/desktop/
 
 %changelog
+* Tue Dec 22 2026 vitrasti <vitrasti@protonmail.com> - 1.0.8-1
+- Update to 1.0.8
+- Share projects across agents, staggered cron starts, webhook event queue
+- Faster CLI streaming, session search, and compressed-session resume
+- Curated notes still deferred to 1.1.0
+- Refresh relax-deps.patch for moved pins; the other four patches still apply
+
 * Sat Dec 19 2026 vitrasti <vitrasti@protonmail.com> - 1.0.7-1
 - Update to 1.0.7
 - Curated notes ship with 1.1.0; all five patches still apply

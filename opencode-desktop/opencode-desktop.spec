@@ -10,7 +10,7 @@
 %global _build_id_links none
 
 Name:           opencode-desktop
-Version:        2.6.6
+Version:        2.6.7
 Release:        1%{?dist}
 Summary:        OpenCode desktop client for the terminal AI coding agent
 
@@ -99,6 +99,12 @@ grep -Fq "Exec=%{_bindir}/opencode-desktop %%u" %{buildroot}%{_datadir}/applicat
 %{_datadir}/icons/hicolor/*/apps/opencode.png
 
 %changelog
+
+* Tue Dec 22 2026 vitrasti <vitrasti@protonmail.com> - 2.6.7-1
+- Update to 2.6.7
+- Export sessions as Markdown or JSON
+- Inline HTML previews in Files
+- Screen-reader mode under Settings, Appearance
 
 * Mon Dec 21 2026 vitrasti <vitrasti@protonmail.com> - 2.6.6-1
 - Update to 2.6.6

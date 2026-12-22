@@ -5,7 +5,7 @@
 %global _build_id_links none
 
 Name:           antigravity-cli
-Version:        1.6.1
+Version:        1.6.2
 Release:        1%{?dist}
 Summary:        Command-line interface for Google Antigravity
 
@@ -76,6 +76,12 @@ test "$(readlink %{buildroot}%{_bindir}/antigravity-cli)" = agy
 %{_libexecdir}/antigravity-cli/agy
 
 %changelog
+
+* Tue Dec 22 2026 vitrasti <vitrasti@protonmail.com> - 1.6.2-1
+- Update to 1.6.2
+- /rewind for remote-agent sessions and a plugin hook review step
+- Up to 16 parallel-safe tool calls; larger Gemini media context
+- Ask permission rules now win over a saved allow rule
 
 * Sat Dec 19 2026 vitrasti <vitrasti@protonmail.com> - 1.6.1-1
 - Update to 1.6.1

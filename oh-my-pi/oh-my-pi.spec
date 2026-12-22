@@ -3,7 +3,7 @@
 %global __strip /bin/true
 
 Name:           oh-my-pi
-Version:        19.8.6
+Version:        19.8.9
 Release:        1%{?dist}
 Summary:        Terminal coding agent with code intelligence and native tools
 
@@ -81,6 +81,12 @@ test -s %{buildroot}%{_datadir}/fish/vendor_completions.d/omp.fish
 %{_datadir}/fish/vendor_completions.d/omp.fish
 
 %changelog
+
+* Tue Dec 22 2026 vitrasti <vitrasti@protonmail.com> - 19.8.9-1
+- Update to 19.8.9
+- Claude thinking titles; Grok image generation and editing in Stencil
+- Opus 5.6 and Sonnet 5.6 compaction, timeout, and schema-enforcement fixes
+- Antigravity CLI no longer replays the transcript after compacting tool results
 
 * Mon Dec 21 2026 vitrasti <vitrasti@protonmail.com> - 19.8.6-1
 - Update to 19.8.6

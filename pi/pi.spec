@@ -6,7 +6,7 @@
 %global __strip /bin/true
 
 Name:           pi
-Version:        1.10.0
+Version:        1.11.0
 Release:        1%{?dist}
 Summary:        AI coding agent CLI with read, bash, edit, write tools and session management
 
@@ -74,6 +74,12 @@ ln -s ../%{_lib}/pi/pi %{buildroot}%{_bindir}/pi
 %{_bindir}/pi
 
 %changelog
+
+* Tue Dec 22 2026 vitrasti <vitrasti@protonmail.com> - 1.11.0-1
+- Update to 1.11.0
+- Decision and image models in models.json
+- Claude Opus 5.6, Sonnet 5.6, and Gemini Helium
+- Radius default model and billing indicator; faster long transcripts
 
 * Wed Dec 16 2026 vitrasti <vitrasti@protonmail.com> - 1.10.0-1
 - Update to 1.10.0
