@@ -2,7 +2,7 @@
 %undefine _package_note_file
 
 Name: zellij
-Version: 0.46.1
+Version: 0.46.2
 Release: 1%{?dist}
 Summary: A terminal workspace with batteries included
 
@@ -56,6 +56,11 @@ rm -f %{buildroot}%{_prefix}/.crates.toml \
 %{_bindir}/%{name}
 
 %changelog
+* Wed Dec 30 2026 vitrasti <vitrasti@protonmail.com> - 0.46.2-1
+- Update to 0.46.2
+- Fixes only
+- zellij-tile-utils is no longer published; existing compiled plugins still work
+
 * Tue Nov 24 2026 vitrasti <vitrasti@protonmail.com> - 0.46.1-1
 - Update to 0.46.1
 

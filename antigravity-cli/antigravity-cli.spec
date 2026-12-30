@@ -5,7 +5,7 @@
 %global _build_id_links none
 
 Name:           antigravity-cli
-Version:        1.6.2
+Version:        1.6.6
 Release:        1%{?dist}
 Summary:        Command-line interface for Google Antigravity
 
@@ -76,6 +76,12 @@ test "$(readlink %{buildroot}%{_bindir}/antigravity-cli)" = agy
 %{_libexecdir}/antigravity-cli/agy
 
 %changelog
+
+* Wed Dec 30 2026 vitrasti <vitrasti@protonmail.com> - 1.6.6-1
+- Update to 1.6.6
+- Unauthenticated -p runs fail immediately instead of prompting for OAuth
+- Default local subagent nesting depth drops from 10 to 5
+- Faster Linux startup when a custom status line is set and the sandbox is off
 
 * Tue Dec 22 2026 vitrasti <vitrasti@protonmail.com> - 1.6.2-1
 - Update to 1.6.2

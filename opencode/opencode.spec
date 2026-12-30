@@ -5,7 +5,7 @@
 %global __strip /bin/true
 
 Name:           opencode
-Version:        2.6.7
+Version:        2.7.0
 Release:        1%{?dist}
 Summary:        The open source AI coding agent built for the terminal
 
@@ -74,6 +74,11 @@ chmod 0644 \
 %{_datadir}/zsh/site-functions/_opencode
 
 %changelog
+
+* Wed Dec 30 2026 vitrasti <vitrasti@protonmail.com> - 2.7.0-1
+- Update to 2.7.0
+- Web fetching moves into Code Mode fetch(); the webfetch tool is removed
+- Subagents wait for background work before reporting
 
 * Tue Dec 22 2026 vitrasti <vitrasti@protonmail.com> - 2.6.7-1
 - Update to 2.6.7

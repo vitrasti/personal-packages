@@ -1,8 +1,8 @@
 %global debug_package %{nil}
 
 Name:           lazygit
-Version:        0.68.0
-Release:        2%{?dist}
+Version:        0.69.0
+Release:        1%{?dist}
 Summary:        Simple, pragmatic TUI (Terminal UI) frontend for GIT
 
 License:        MIT
@@ -78,6 +78,11 @@ install -Dpm 0644 %{name}.1 %{buildroot}%{_mandir}/man1/%{name}.1
 %endif
 
 %changelog
+* Wed Dec 30 2026 vitrasti <vitrasti@protonmail.com> - 0.69.0-1
+- Update to 0.69.0
+- Built-in diff renderer
+- Separate staged and unstaged file sections (gui.separateStagedAndUnstagedFiles)
+
 * Wed Dec 16 2026 vitrasti <vitrasti@protonmail.com> - 0.68.0-2
 - Set GOTOOLCHAIN=auto in %build so Fedora 44 (Go 1.26) can build go >= 1.27.0
 

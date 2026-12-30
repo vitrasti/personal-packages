@@ -2,7 +2,7 @@
 %undefine _package_note_file
 
 Name:           mise
-Version:        2026.12.15
+Version:        2026.12.22
 Release:        1%{?dist}
 Summary:        Dev tools, env vars, and tasks in one CLI
 
@@ -78,6 +78,11 @@ TOML
 %{_prefix}/lib/mise/mise-self-update-instructions.toml
 
 %changelog
+
+* Wed Dec 30 2026 vitrasti <vitrasti@protonmail.com> - 2026.12.22-1
+- Update to 2026.12.22
+- Experimental dependency updates for Terraform, Helm, Maven, Gradle, Poetry and more
+- Static shims; locked mode fails instead of falling through to PATH
 
 * Tue Dec 22 2026 vitrasti <vitrasti@protonmail.com> - 2026.12.15-1
 - Update to 2026.12.15

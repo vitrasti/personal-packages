@@ -3,7 +3,7 @@
 %global __strip /bin/true
 
 Name:           oh-my-pi
-Version:        19.8.9
+Version:        19.9.0
 Release:        1%{?dist}
 Summary:        Terminal coding agent with code intelligence and native tools
 
@@ -81,6 +81,11 @@ test -s %{buildroot}%{_datadir}/fish/vendor_completions.d/omp.fish
 %{_datadir}/fish/vendor_completions.d/omp.fish
 
 %changelog
+
+* Wed Dec 30 2026 vitrasti <vitrasti@protonmail.com> - 19.9.0-1
+- Update to 19.9.0
+- Breaking: generate_image and tts are now media.image.* and media.speech.speak
+- Includes fixes from 19.8.10 through 19.8.16
 
 * Tue Dec 22 2026 vitrasti <vitrasti@protonmail.com> - 19.8.9-1
 - Update to 19.8.9

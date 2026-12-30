@@ -10,7 +10,7 @@
 %global _build_id_links none
 
 Name:           opencode-desktop
-Version:        2.6.7
+Version:        2.7.0
 Release:        1%{?dist}
 Summary:        OpenCode desktop client for the terminal AI coding agent
 
@@ -99,6 +99,11 @@ grep -Fq "Exec=%{_bindir}/opencode-desktop %%u" %{buildroot}%{_datadir}/applicat
 %{_datadir}/icons/hicolor/*/apps/opencode.png
 
 %changelog
+
+* Wed Dec 30 2026 vitrasti <vitrasti@protonmail.com> - 2.7.0-1
+- Update to 2.7.0
+- Cleaner Markdown tables
+- Web fetching moves into Code Mode fetch(); the webfetch tool is removed
 
 * Tue Dec 22 2026 vitrasti <vitrasti@protonmail.com> - 2.6.7-1
 - Update to 2.6.7

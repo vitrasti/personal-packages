@@ -8,7 +8,7 @@
 %global _build_id_links none
 
 Name:           bramble
-Version:        0.29.0
+Version:        0.30.0
 Release:        1%{?dist}
 Summary:        Local-first password manager with device-to-device sync
 License:        GPL-3.0-only
@@ -20,8 +20,8 @@ Source1:        https://github.com/bramble-sh/bramble/releases/download/%{versio
 
 # sha256 of the upstream RPMs (from the release's SHA256SUMS).
 # Update both on every version bump.
-%global upstream_sha256_x86_64 892b6567fd86c5272b19801c4913f0fb1765cc204b81a76e611f0386ba966201
-%global upstream_sha256_aarch64 72f77ef4838671c1409c472f58bb8bdf36324192a7251be28d352d617aa94e30
+%global upstream_sha256_x86_64 788da9548ec0d32886b32159bbe0bfbe68b2da575725a37e65fabe04cc8c67e1
+%global upstream_sha256_aarch64 4480633e49d6251ba133a8d1d29dd16f5802b00791585dc3406f9116e4971f97
 
 ExclusiveArch:  x86_64 aarch64
 
@@ -97,6 +97,11 @@ test -s %{buildroot}%{_datadir}/icons/hicolor/256x256@2/apps/bramble-desktop.png
 %{_datadir}/icons/hicolor/256x256@2/apps/bramble-desktop.png
 
 %changelog
+* Wed Dec 30 2026 vitrasti <vitrasti@protonmail.com> - 0.30.0-1
+- Update to 0.30.0
+- Cloud backup after each save, NordPass CSV import, 200 MB import limit
+- Update pinned upstream RPM checksums
+
 * Mon Dec 21 2026 vitrasti <vitrasti@protonmail.com> - 0.29.0-1
 - Initial package for personal COPR
 - Repackage upstream's prebuilt Linux x86_64 and aarch64 desktop RPMs

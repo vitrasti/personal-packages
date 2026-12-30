@@ -6,7 +6,7 @@
 %global __strip /bin/true
 
 Name:           pi
-Version:        1.11.0
+Version:        1.12.0
 Release:        1%{?dist}
 Summary:        AI coding agent CLI with read, bash, edit, write tools and session management
 
@@ -74,6 +74,11 @@ ln -s ../%{_lib}/pi/pi %{buildroot}%{_bindir}/pi
 %{_bindir}/pi
 
 %changelog
+
+* Wed Dec 30 2026 vitrasti <vitrasti@protonmail.com> - 1.12.0-1
+- Update to 1.12.0
+- Security: semver 7.8.6 fixes a moderate ReDoS (GHSA-rfgr-cjwv-66j6)
+- Fix bash tool timeout accounting after slow spawn setup
 
 * Tue Dec 22 2026 vitrasti <vitrasti@protonmail.com> - 1.11.0-1
 - Update to 1.11.0

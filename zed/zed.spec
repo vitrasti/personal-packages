@@ -7,7 +7,7 @@
 %global rustflags_debuginfo 0
 
 Name:           zed
-Version:        1.33.0
+Version:        1.34.0
 Release:        1%{?dist}
 Summary:        High-performance, multiplayer code editor
 
@@ -105,6 +105,12 @@ install -Dm644 %{appid}.metainfo.xml %{buildroot}%{_metainfodir}/%{appid}.metain
 %{_metainfodir}/%{appid}.metainfo.xml
 
 %changelog
+* Wed Dec 30 2026 vitrasti <vitrasti@protonmail.com> - 1.34.0-1
+- Update to 1.34.0
+- Remove the Inline Assistant; use "agent: add selection to thread"
+- Wayland: Agent Panel can request attention
+- Fix a Linux crash loading extensions on older x86 CPUs
+
 * Sat Dec 19 2026 vitrasti <vitrasti@protonmail.com> - 1.33.0-1
 - Update to 1.33.0
 - Wayland IME segment highlight; SSH remotes that report exit status 0 on failure

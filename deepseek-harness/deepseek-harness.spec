@@ -1,7 +1,7 @@
 # Personal COPR package; buildroot network access must be enabled.
 # Install the published npm application and native prebuilds at build time.
 # Application/pnpm versions are pinned; transitive ranges resolve during build.
-%global upstream_version 0.3.0-rc.4
+%global upstream_version 0.4.0-rc.2
 %global pnpm_version 11.28.5
 %global debug_package %{nil}
 %global __strip /bin/true
@@ -13,7 +13,7 @@
 %global __requires_exclude ^(libonnxruntime[.]so|libsherpa-onnx-c-api[.]so|libvips-cpp[.]so[.]8[.]18[.]7)[(].*$
 
 Name:           deepseek-harness
-Version:        0.3.0~rc.4
+Version:        0.4.0~rc.2
 Release:        1%{?dist}
 Summary:        Plugin-based AI agent harness with a Web UI and automation profiles
 
@@ -233,6 +233,11 @@ PY
 %{_libdir}/deepseek-harness/
 
 %changelog
+* Wed Dec 30 2026 vitrasti <vitrasti@protonmail.com> - 0.4.0~rc.2-1
+- Update to 0.4.0-rc.2
+- Session full-text search, per-task auxiliary models, multi-folder workspaces
+- Plugin API changes; follow the upstream upgrade guide before updating custom plugins
+
 * Sat Dec 19 2026 vitrasti <vitrasti@protonmail.com> - 0.3.0~rc.4-1
 - Update to 0.3.0-rc.4
 - Backport optional bash runtime descriptions

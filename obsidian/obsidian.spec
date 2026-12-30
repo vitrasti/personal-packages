@@ -15,7 +15,7 @@
 %global __requires_exclude ^lib(EGL|GLESv2|ffmpeg|vk_swiftshader|vulkan)\.so.*$
 
 Name:           obsidian
-Version:        1.15.1
+Version:        1.16.2
 Release:        1%{?dist}
 Summary:        Knowledge base that works on a local folder of Markdown files
 
@@ -93,6 +93,11 @@ update-desktop-database -q %{_datadir}/applications &>/dev/null || :
 %{_datadir}/icons/hicolor/512x512/apps/%{name}.png
 
 %changelog
+* Wed Dec 30 2026 vitrasti <vitrasti@protonmail.com> - 1.16.2-1
+- Update to 1.16.2
+- Date and time picker, default template for new notes, tag renaming
+- Faster startup
+
 * Mon Nov 16 2026 vitrasti <vitrasti@protonmail.com> - 1.15.1-1
 - Update to 1.15.1
 - Search relevance sort, accent-insensitive search, faster startup and reading view

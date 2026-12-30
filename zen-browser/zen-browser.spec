@@ -3,7 +3,7 @@
 %global             debug_package %{nil}
 
 Name:               zen-browser
-Version:            1.27.1b
+Version:            1.28b
 Release:            1%{?dist}
 Summary:            Zen Browser
 
@@ -68,6 +68,11 @@ gtk-update-icon-cache -f -t %{_datadir}/icons/hicolor
 %{instdir}/
 
 %changelog
+
+* Wed Dec 30 2026 vitrasti <vitrasti@protonmail.com> - 1.28b-1
+- Update to 1.28b (Firefox 162.0.2)
+- DRM-protected content plays
+- Boosts can run local JavaScript; those Boosts cannot be shared or exported
 
 * Sat Dec 19 2026 vitrasti <vitrasti@protonmail.com> - 1.27.1b-1
 - Update to 1.27.1b (Firefox 162.0.1, MFSA 2026-142)

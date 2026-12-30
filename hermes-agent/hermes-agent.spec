@@ -2,7 +2,7 @@
 # Upstream GitHub tag is v plus the package version.
 
 Name:           hermes-agent
-Version:        1.0.8
+Version:        1.1.2
 Release:        1%{?dist}
 Summary:        The self-improving AI agent — creates skills from experience, improves them during use, and runs anywhere
 
@@ -214,6 +214,12 @@ export HERMES_OPTIONAL_SKILLS=%{buildroot}%{_datadir}/hermes-agent/optional-skil
 %{_libexecdir}/hermes-agent/desktop/
 
 %changelog
+* Wed Dec 30 2026 vitrasti <vitrasti@protonmail.com> - 1.1.2-1
+- Update to 1.1.2
+- Directed video, Python plugin SDK beta, and multi-step computer use (1.1.0)
+- Mobile gateway sign-in fix (1.1.1)
+- Refresh relax-deps.patch; drop quickjs-ng, which Fedora does not ship
+
 * Tue Dec 22 2026 vitrasti <vitrasti@protonmail.com> - 1.0.8-1
 - Update to 1.0.8
 - Share projects across agents, staggered cron starts, webhook event queue

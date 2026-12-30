@@ -22,7 +22,7 @@
 %undefine _package_note_file
 
 Name:           atuin
-Version:        18.29.0
+Version:        18.30.0
 Release:        1%{?dist}
 Summary:        Magical shell history
 
@@ -144,6 +144,12 @@ target/release/%{name} --version
 %config(noreplace) %{_sysconfdir}/profile.d/atuin.sh
 
 %changelog
+
+* Wed Dec 30 2026 vitrasti <vitrasti@protonmail.com> - 18.30.0-1
+- Update to 18.30.0
+- History opened by 18.30.0 cannot be opened by 18.29.0; back up first if you may downgrade
+- %, _, *, ? and [ match literally in fulltext and fuzzy search
+- Hub login with an API token
 
 * Sat Dec 19 2026 vitrasti <vitrasti@protonmail.com> - 18.29.0-1
 - Update to 18.29.0
