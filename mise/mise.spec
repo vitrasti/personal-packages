@@ -2,7 +2,7 @@
 %undefine _package_note_file
 
 Name:           mise
-Version:        2026.12.22
+Version:        2026.12.23
 Release:        1%{?dist}
 Summary:        Dev tools, env vars, and tasks in one CLI
 
@@ -78,6 +78,12 @@ TOML
 %{_prefix}/lib/mise/mise-self-update-instructions.toml
 
 %changelog
+
+* Fri Jan 01 2027 vitrasti <vitrasti@protonmail.com> - 2026.12.23-1
+- Update to 2026.12.23
+- Fix commands that exited 0 with no output when a connection broke
+- Update pull requests can follow a schedule and hold breaking updates
+- Breaking: --pr-security is removed; automerge skips known-breaking updates
 
 * Wed Dec 30 2026 vitrasti <vitrasti@protonmail.com> - 2026.12.22-1
 - Update to 2026.12.22

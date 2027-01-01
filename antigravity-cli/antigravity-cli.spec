@@ -5,7 +5,7 @@
 %global _build_id_links none
 
 Name:           antigravity-cli
-Version:        1.6.6
+Version:        1.6.7
 Release:        1%{?dist}
 Summary:        Command-line interface for Google Antigravity
 
@@ -76,6 +76,11 @@ test "$(readlink %{buildroot}%{_bindir}/antigravity-cli)" = agy
 %{_libexecdir}/antigravity-cli/agy
 
 %changelog
+
+* Fri Jan 01 2027 vitrasti <vitrasti@protonmail.com> - 1.6.7-1
+- Update to 1.6.7
+- conversations clean can filter hidden or named-agent conversations and skips active ones
+- /swarm no longer tells members to switch models on their own when quota runs out
 
 * Wed Dec 30 2026 vitrasti <vitrasti@protonmail.com> - 1.6.6-1
 - Update to 1.6.6

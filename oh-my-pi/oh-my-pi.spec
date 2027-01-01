@@ -3,7 +3,7 @@
 %global __strip /bin/true
 
 Name:           oh-my-pi
-Version:        19.9.0
+Version:        19.9.1
 Release:        1%{?dist}
 Summary:        Terminal coding agent with code intelligence and native tools
 
@@ -81,6 +81,11 @@ test -s %{buildroot}%{_datadir}/fish/vendor_completions.d/omp.fish
 %{_datadir}/fish/vendor_completions.d/omp.fish
 
 %changelog
+
+* Fri Jan 01 2027 vitrasti <vitrasti@protonmail.com> - 19.9.1-1
+- Update to 19.9.1
+- Anthropic usage reports the served tier when a Fast turn is downgraded
+- Remote compaction no longer splits an emoji and fails later requests
 
 * Wed Dec 30 2026 vitrasti <vitrasti@protonmail.com> - 19.9.0-1
 - Update to 19.9.0

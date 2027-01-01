@@ -16,11 +16,11 @@ podman run --rm \
     dnf -y install rpm-build cpio
     cp /package/bramble.spec /work/rpmbuild/SPECS/
     curl -fL --retry 3 \
-      -o /work/rpmbuild/SOURCES/bramble-0.30.0-linux-x86_64.rpm \
-      https://github.com/bramble-sh/bramble/releases/download/0.30.0-desktop/Bramble-0.30.0-1.x86_64.rpm
+      -o /work/rpmbuild/SOURCES/bramble-0.31.0-linux-x86_64.rpm \
+      https://github.com/bramble-sh/bramble/releases/download/0.31.0-desktop/Bramble-0.31.0-1.x86_64.rpm
     curl -fL --retry 3 \
-      -o /work/rpmbuild/SOURCES/bramble-0.30.0-linux-aarch64.rpm \
-      https://github.com/bramble-sh/bramble/releases/download/0.30.0-desktop/Bramble-0.30.0-1.aarch64.rpm
+      -o /work/rpmbuild/SOURCES/bramble-0.31.0-linux-aarch64.rpm \
+      https://github.com/bramble-sh/bramble/releases/download/0.31.0-desktop/Bramble-0.31.0-1.aarch64.rpm
     rpmbuild -bb \
       --define "_topdir /work/rpmbuild" \
       /work/rpmbuild/SPECS/bramble.spec
@@ -29,10 +29,10 @@ podman run --rm \
 
 `%prep` verifies the pinned sha256 of the upstream RPM before unpacking it, so a mismatched download fails the build. `%check` verifies both binaries, the desktop entry, the icons, and that nothing landed under `/opt`.
 
-The RPM is written to `bramble/tmp/rpmbuild/RPMS/x86_64/`. For the current spec, its name is `bramble-0.30.0-1.fc44.x86_64.rpm`. Inspect it without installing:
+The RPM is written to `bramble/tmp/rpmbuild/RPMS/x86_64/`. For the current spec, its name is `bramble-0.31.0-1.fc44.x86_64.rpm`. Inspect it without installing:
 
 ```bash
-RPM=bramble/tmp/rpmbuild/RPMS/x86_64/bramble-0.30.0-1.fc44.x86_64.rpm
+RPM=bramble/tmp/rpmbuild/RPMS/x86_64/bramble-0.31.0-1.fc44.x86_64.rpm
 rpm -qlp "$RPM"
 rpm -qpR "$RPM" | rg -v '^/bin/sh|rpmlib'   # soname deps + libayatana-appindicator-gtk3 + xdg-utils
 rpm -qp --dump "$RPM" | rg '^/usr/bin/'     # bramble-desktop and bramble-proxy, 0100755

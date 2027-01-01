@@ -1,5 +1,5 @@
 # Atuin is in the Fedora repositories (18.12.1 on F45). This package
-# provides the latest upstream release (18.25.1) for Fedora CoreOS.
+# provides the latest upstream release (18.30.1) for Fedora CoreOS.
 #
 # Fedora CoreOS / rpm-ostree notes:
 # - No scriptlets of any kind; safe for ostree layering.
@@ -22,7 +22,7 @@
 %undefine _package_note_file
 
 Name:           atuin
-Version:        18.30.0
+Version:        18.30.1
 Release:        1%{?dist}
 Summary:        Magical shell history
 
@@ -144,6 +144,11 @@ target/release/%{name} --version
 %config(noreplace) %{_sysconfdir}/profile.d/atuin.sh
 
 %changelog
+
+* Fri Jan 01 2027 vitrasti <vitrasti@protonmail.com> - 18.30.1-1
+- Update to 18.30.1
+- Fix clipboard copy in tmux, nushell multi-line redraw, and a damaged database
+- Linux musl builds use jemalloc; the server batches record inserts
 
 * Wed Dec 30 2026 vitrasti <vitrasti@protonmail.com> - 18.30.0-1
 - Update to 18.30.0
