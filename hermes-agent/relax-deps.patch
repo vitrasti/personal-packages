@@ -78,7 +78,7 @@
    # DEFAULT delivery path, not matrix-specific: without it both
 @@ -97,15 +96,15 @@
    # (~108KB, no compiled extensions, no platform constraints), so unlike the
-   # matrix extra's `mautrix`/`python-olm` it's safe to ship everywhere — keeps
+   # matrix extra's native crypto dependency it's safe to ship everywhere — keeps
    # it out of the lazy-install path that exists only for the heavy matrix deps.
 -  "Markdown==3.11.4; python_version >= '3.14'",
 +  "Markdown",
@@ -95,7 +95,7 @@
    # PyJWT[crypto] pulls cryptography in transitively. Pin it here as well, so
    # that the WeCom and Weixin crypto paths cannot fall below the patched
    # version. 50.0.0 is the floor: it fixes CVE-2026-69247, a Bleichenbacher
-@@ -117,73 +116,71 @@
+@@ -117,52 +116,50 @@
    # A pin here is not sufficient on its own. alibabacloud-tea-openapi caps
    # cryptography<49, so [tool.uv] also holds an override. Read that comment
    # before you move this version.
@@ -160,8 +160,11 @@
    # Streaming multipart uploads for the dashboard file manager (NS-501).
    # FastAPI's UploadFile/Form depend on python-multipart; it is NOT pulled in
    # by fastapi itself, so the dashboard's multipart upload endpoint would 500
-   # without an explicit dependency here (and in the `web` extra below).
--  "python-multipart>=0.0.9,<1; python_version >= '3.14'",
+@@ -170,23 +167,23 @@
+   # 0.0.31 is the first release clear of every published advisory (GHSA-5rvq-cxj2-64vf,
+   # GHSA-v9pg-7xvm-68hf and earlier). uv.lock and the `web` extra hold a newer version; this bound
+   # keeps the core requirement from accepting an older one by itself.
+-  "python-multipart>=0.0.31,<1; python_version >= '3.14'",
 -  "ptyprocess>=0.7.0,<1; sys_platform != 'win32' and python_version >= '3.14'",
 +  "python-multipart",
 +  "ptyprocess; sys_platform != 'win32'",
@@ -189,7 +192,7 @@
    # Image resize recovery for the vision tools. Pillow shrinks oversized images
    # (>5 MB or >8000px) at embed time; without it the byte AND pixel-dimension
    # shrink paths no-op, so an oversized image bakes into immutable history and
-@@ -191,7 +188,7 @@
+@@ -194,7 +191,7 @@
    # libs required for the codecs we use, so it's safe to ship in the base
    # install rather than gating it behind an extra + a mid-session lazy install
    # (which deadlocked the CLI under prompt_toolkit — see #40490).
@@ -198,7 +201,7 @@
    # HEIF/HEIC/AVIF decode for the vision tools. iPhone photos and screenshots
    # are HEIC (frequently mislabeled .jpg by upload pipelines); Pillow has no
    # built-in HEIF codec, so without this the vision resolver rejects them as
-@@ -199,13 +196,11 @@
+@@ -202,13 +199,11 @@
    # _normalize_to_supported_image can re-encode HEIF/AVIF to PNG before embed.
    # Ships prebuilt wheels bundling libheif for the common platforms (no system
    # libs needed), so it's safe in the base install alongside Pillow.
@@ -212,7 +215,7 @@
    # Windows log rotation. Stdlib ``RotatingFileHandler.doRollover()`` uses
    # ``os.rename()`` which fails with ``PermissionError [WinError 32]`` on
    # Windows whenever any other process holds an append-mode handle on
-@@ -219,7 +214,7 @@
+@@ -222,7 +217,7 @@
    # already works there and managed-mode perms depend on its exact lifecycle.
    # Hence the ``sys_platform == 'win32'`` marker: the dep (and its portalocker
    # / pywin32 tree) ships only where it's actually used.
@@ -221,7 +224,7 @@
    # First-party lifecycle and shared-metrics runtime. Relay 1.0 is the supported
    # native runtime and provider-codec baseline. Managed calls pass request and
    # response data through this native module in-process; shared metrics installs
-@@ -234,7 +229,7 @@
+@@ -237,7 +232,7 @@
    # 738 CPython reports sys_platform == 'android' and never matched.) Pre-GKI
    # devices can still slip through; they get the same resolution failure as
    # before, worked around by installing with `--no-deps` or an older release.
@@ -230,7 +233,16 @@
  
  [project.optional-dependencies]
  # High-performance event loop — uvloop replaces the stdlib asyncio loop with
-@@ -543,10 +538,10 @@
+@@ -246,7 +241,7 @@
+ # (bionic libc, non-FHS layout).  Desktop and server installs pull this via
+ # [all]; the [termux] / [termux-all] profiles intentionally omit it.
+ uvloop = [
+-  "uvloop>=0.15.1,<0.24; sys_platform != 'win32' and sys_platform != 'cygwin' and sys_platform != 'android' and platform_python_implementation != 'PyPy'",
++  "uvloop; sys_platform != 'win32' and sys_platform != 'cygwin' and sys_platform != 'android' and platform_python_implementation != 'PyPy'",
+ ]
+ # Native Anthropic provider — only needed when provider=anthropic (not via
+ # OpenRouter or other aggregators).
+@@ -547,10 +542,10 @@
  # and uvloop is gated behind the [uvloop] extra.  This keeps [web] safe for
  # termux-all which includes it.
  web = [
@@ -244,7 +256,7 @@
  ]
  all = [
    # Policy (2026-05-12): `[all]` includes only extras that genuinely
-@@ -608,7 +603,7 @@
+@@ -607,7 +602,7 @@
  # PEP 517 isolated builds. Without wheel in
  # requires, the isolation sandbox only gets setuptools and the build
  # fails with ModuleNotFoundError: wheel.cli (#96488).
@@ -253,7 +265,7 @@
  build-backend = "setuptools.build_meta"
  
  [project.scripts]
-@@ -692,11 +687,11 @@
+@@ -690,11 +685,11 @@
    # Keep this exact version equal to the direct dependency. uv overrides
    # replace that requirement too, not only the vendor's upper bound.
    # Remove this line when alibabacloud-tea-openapi lifts the cap.

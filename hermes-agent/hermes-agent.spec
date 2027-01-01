@@ -2,7 +2,7 @@
 # Upstream GitHub tag is v plus the package version.
 
 Name:           hermes-agent
-Version:        1.1.2
+Version:        1.1.3
 Release:        1%{?dist}
 Summary:        The self-improving AI agent — creates skills from experience, improves them during use, and runs anywhere
 
@@ -214,6 +214,14 @@ export HERMES_OPTIONAL_SKILLS=%{buildroot}%{_datadir}/hermes-agent/optional-skil
 %{_libexecdir}/hermes-agent/desktop/
 
 %changelog
+* Fri Jan 01 2027 vitrasti <vitrasti@protonmail.com> - 1.1.3-1
+- Update to 1.1.3
+- Patch rollup of 1,691 PRs since 1.1.2; curated notes ship with 1.2.0
+- Marketplace Agents, local TinyASR, typed routines, and Library
+- In-app browser popup sign-in and new tabs
+- Refresh relax-deps.patch for comment and python-multipart bound drift
+- The other four patches still apply
+
 * Wed Dec 30 2026 vitrasti <vitrasti@protonmail.com> - 1.1.2-1
 - Update to 1.1.2
 - Directed video, Python plugin SDK beta, and multi-step computer use (1.1.0)
